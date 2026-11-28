@@ -219,6 +219,122 @@
       "bytes": 1821499,
       "processing": "Unchanged full source JPEG. Browser rotates/crops and renders neutral grayscale; tiny source bird cutouts move above sampled cloud-paper covers in an explicitly labeled SVG adaptation.",
       "use": "Nantucket harbor; original gull marks wheel on reversible scroll paths. Reduced motion presents the untouched original birds. Original full page linked in Field notes."
+    },
+    {
+      "id": "norie-1819-south-atlantic",
+      "file": "norie-1819-south-atlantic.webp",
+      "title": "A new and correct chart of the Atlantic Ocean",
+      "creator": "J. W. Norie",
+      "publicationYear": 1819,
+      "sourceInstitution": "Boston Public Library, Norman B. Leventhal Map & Education Center",
+      "canonicalUrl": "https://collections.leventhalmap.org/search/commonwealth:jh3441523",
+      "sourceFileUrl": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:jh344153c/full/full/0/default.jpg",
+      "rights": "No known copyright restrictions. No known restrictions on use.",
+      "rightsEvidenceUrl": "https://ark.digitalcommonwealth.org/ark:/50959/jh3441523/manifest",
+      "nativeDimensions": [
+        10867,
+        5235
+      ],
+      "sourceDimensions": [
+        10867,
+        5235
+      ],
+      "dimensions": [
+        4500,
+        2168
+      ],
+      "sourceSha256": "578e5aa9470cfc0b22c498c46dd1b880f76eef5fcbb09218d704c2789ecad7e5",
+      "sha256": "9b8285bca57d65d82902ef776168a232defbbb889f235f48d10b879cb180c8f4",
+      "bytes": 1316026,
+      "processing": "Full IIIF JPEG resized proportionally using ImageMagick and encoded as WebP (quality 82). No crop, color adjustments, or retouching.",
+      "use": "Atlantic folio, stages 5–7. Río de la Plata, St. Helena and Good Hope verified on the engraved sheet. Printed and manuscript tracks belong to the archival chart."
+    },
+    {
+      "id": "hobbs-1857-indian-ocean",
+      "file": "hobbs-1857-indian-ocean.webp",
+      "title": "A general chart of the Indian and part of the Pacific Oceans",
+      "creator": "J. S. Hobbs and Charles Wilson (publisher)",
+      "publicationYear": 1857,
+      "sourceInstitution": "Boston Public Library, Norman B. Leventhal Map & Education Center",
+      "canonicalUrl": "https://collections.leventhalmap.org/search/commonwealth:9w036d931",
+      "sourceFileUrl": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:mk61wx08t/full/7200,/0/default.jpg",
+      "rights": "No known copyright restrictions. No known restrictions on use.",
+      "rightsEvidenceUrl": "https://ark.digitalcommonwealth.org/ark:/50959/9w036d931/manifest",
+      "nativeDimensions": [
+        27971,
+        15449
+      ],
+      "sourceDimensions": [
+        7200,
+        3977
+      ],
+      "dimensions": [
+        4600,
+        2541
+      ],
+      "sourceSha256": "d019d0355e1c4953739b2d9dfb1c485b94fdb664322e7e49e34f55b8b9bc2125",
+      "sha256": "bcec5da7246b7103aa91904a1389651310d17e7074503601c17b50661862a72c",
+      "bytes": 1862712,
+      "processing": "Full IIIF JPEG resized proportionally using ImageMagick and encoded as WebP (quality 82). No crop, color adjustments, or retouching.",
+      "use": "Indian folio, stages 8–12. Verified “Crozet or Desart Is” and the Sunda Strait, Java Sea and Philippines. The first publication imprint is 1850. The holding institution dates this state to 1857."
+    },
+    {
+      "id": "maury-1855-japan-islands",
+      "file": "maury-1855-japan-islands.webp",
+      "title": "Chart of the coast of China and of the Japan islands",
+      "creator": "W. L. Maury and S. Bent",
+      "publicationYear": 1855,
+      "sourceInstitution": "Boston Public Library, Norman B. Leventhal Map & Education Center",
+      "canonicalUrl": "https://collections.leventhalmap.org/search/commonwealth:x633f877k",
+      "sourceFileUrl": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:8k71nt618/full/full/0/default.jpg",
+      "rights": "No known copyright restrictions. No known restrictions on use.",
+      "rightsEvidenceUrl": "https://ark.digitalcommonwealth.org/ark:/50959/x633f877k/manifest",
+      "nativeDimensions": [
+        6892,
+        7304
+      ],
+      "sourceDimensions": [
+        6892,
+        7304
+      ],
+      "dimensions": [
+        3400,
+        3603
+      ],
+      "sourceSha256": "10eeb8a04e9c29afc5a854d0cf00ed875d3c2d0ccaf67f387808572872f663bc",
+      "sha256": "31f411cc429cc55bd42320778514fdf149871accdeb1f7fc5870eab516863709",
+      "bytes": 1955692,
+      "processing": "Full IIIF JPEG resized proportionally using ImageMagick and encoded as WebP (quality 76). No crop, color adjustments, or retouching.",
+      "use": "Pacific folio, stages 13–14. Formosa, Bashee Islands, Luzon and Japan verified. The route and offshore ground are editorial overlays."
+    },
+    {
+      "id": "maury-1851-whale-chart",
+      "file": "maury-1851-whale-chart.webp",
+      "title": "Whale chart (preliminary sketch)",
+      "creator": "M. F. Maury, U.S. Navy, National Observatory",
+      "publicationYear": 1851,
+      "sourceInstitution": "Boston Public Library, Norman B. Leventhal Map & Education Center",
+      "canonicalUrl": "https://collections.leventhalmap.org/search/commonwealth:x633f952x",
+      "sourceFileUrl": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:x633f9536/full/full/0/default.jpg",
+      "rights": "No known copyright restrictions. No known restrictions on use.",
+      "rightsEvidenceUrl": "https://ark.digitalcommonwealth.org/ark:/50959/x633f952x/manifest",
+      "nativeDimensions": [
+        10536,
+        7472
+      ],
+      "sourceDimensions": [
+        10536,
+        7472
+      ],
+      "dimensions": [
+        4600,
+        3262
+      ],
+      "sourceSha256": "ae4486d03ec8bdd2b2199a1558fb93ac0eec4795198f95d855774989bde53c7e",
+      "sha256": "405703818c8522cb94a9b4675b1a3bc20608d5d011a9fff9b0581148345da4ef",
+      "bytes": 999726,
+      "processing": "Full IIIF JPEG resized proportionally using ImageMagick and encoded as WebP (quality 85). No crop, color adjustments, or retouching.",
+      "use": "Pacific folio, stages 15–17. Pacific-centered thematic Mercator sheet with the equator drawn across the basin. Its colored whale-distribution areas are historical data, independent of the novel."
     }
   ]
 }
