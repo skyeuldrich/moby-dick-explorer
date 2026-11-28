@@ -219,3 +219,17 @@ The crop of the Whalemen’s Shipping Paper documented above supplies the princi
 Run `python art/immersive-desk/compose.py` from the repo root with Pillow and NumPy to reproduce the finished landscape and portrait images from the plates and archival derivatives. The script maps original ink darkness into perspective on the lit paper. The inspection views retain the scan’s own page tones.
 
 Period references include the Met’s American glass [inkwell, 1820–45](https://www.metmuseum.org/art/collection/search/4428), an American pewter [chamber candlestick, 1842–47](https://www.metmuseum.org/art/collection/search/1928), and the 1834 etching [Seated Man with Quill in his Right Hand at Desk Littered with Books](https://www.metmuseum.org/art/collection/search/812506). The candlestick provides a form comparison for the reconstructed brass holder. The collection objects were consulted as references only.
+
+## Three-ocean Pequod atlas
+
+Atlas labels, zones and lines are separate from the scans. The archived ink and manuscript tracks document the individual charts. The 1851 whale chart’s colored bands record historical whale distribution. The 1855 and 1857 chart states postdate the novel.
+
+Boston Public Library, Norman B. Leventhal Map & Education Center, supplies all five reproductions. The institution lists “No known copyright restrictions” and “No known restrictions on use” for each. The archive manifest includes edition dates, source files, IIIF dimensions, processing, and SHA-256 hashes of the downloaded JPEGs and published WebPs. [Archival manifest](../public/assets/archive/manifest.json)
+
+| Stages | Sheet | Coverage checked in the scan |
+| --- | --- | --- |
+| 1–4 | [William Heather, *A new chart of the Atlantic or Western Ocean*, 1797](https://collections.leventhalmap.org/search/commonwealth:kk91fr56g) | Nantucket, Azores and Cape Verde |
+| 5–7 | [J. W. Norie, *A new and correct chart of the Atlantic Ocean*, 1819](https://collections.leventhalmap.org/search/commonwealth:jh3441523) | Río de la Plata, St. Helena and the Cape of Good Hope |
+| 8–12 | [J. S. Hobbs, *A general chart of the Indian and part of the Pacific Oceans*, 1857 state of the 1850 chart](https://collections.leventhalmap.org/search/commonwealth:9w036d931) | Crozet archipelago, Java Head and Sunda Strait, Java Sea and Philippine waters |
+| 13–14 | [W. L. Maury and S. Bent, *Chart of the coast of China and of the Japan islands*, 1855](https://collections.leventhalmap.org/search/commonwealth:x633f877k) | Formosa, the printed Bashee Islands, Luzon and the Japanese coast |
+| 15–17 | [M. F. Maury, U.S. Navy, *Whale chart*, 1851](https://collections.leventhalmap.org/search/commonwealth:x633f952x) | Western Pacific and a continuous equatorial graticule across the Pacific basin |

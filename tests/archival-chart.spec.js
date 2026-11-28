@@ -193,32 +193,20 @@ test("the early voyage begins at Nantucket and reaches named grounds in textual 
   );
 });
 
-test("nonanimated course explains the whole first-half sequence and the limited map leg", async ({
-  page,
-}) => {
+test("the reading section offers the complete seventeen-stage itinerary", async ({ page }) => {
   await page.goto("/#literary");
-  await page.locator(".route-transcript summary").click();
-  const text = await page.locator(".route-transcript").innerText();
-  const names = [
-    "Nantucket",
-    "Azores",
-    "Cape Verde",
-    "Río de la Plata",
-    "Carrol",
-    "Good Hope",
-    "Crozets",
-    "Java",
-  ];
-  const positions = names.map((n) => text.indexOf(n));
-  expect(positions.every((n) => n >= 0)).toBe(true);
-  expect(positions).toEqual([...positions].sort((a, b) => a - b));
-  await expect(page.locator(".route-transcript")).toContainText(
-    "opening leg through Cape Verde",
-  );
-  await expect(page.locator(".route-transcript")).toContainText(
-    "no exact ship positions",
-  );
-  await expect(
-    page.locator(".route-transcript a").filter({ hasText: "Chapter 51" }),
-  ).toHaveAttribute("href", /link2HCH0051$/);
+  const transcript = page.locator(".route-transcript");
+  await transcript.locator("summary").click();
+  await expect(transcript.locator("li")).toHaveCount(17);
+  await expect(transcript.locator("h3")).toHaveText([
+    "Atlantic Ocean",
+    "Indian Ocean and Sunda",
+    "Western and equatorial Pacific",
+  ]);
+  await expect(transcript.locator("li").nth(4)).toContainText("Río de la Plata");
+  await expect(transcript.locator("li").nth(5)).toContainText("Carrol Ground");
+  await expect(transcript.locator("li").nth(10)).toContainText("Planned passage");
+  await expect(transcript.locator("li").nth(16)).toContainText("longitude is unknown");
+  await expect(transcript.locator("li").nth(4).getByRole("link", { name: "Read chapter 51" }))
+    .toHaveAttribute("href", /link2HCH0051$/);
 });

@@ -1,5 +1,7 @@
 import { initSpeciesLife } from "./abyss.js";
-import {voices, toScroll, fromScroll} from './descent.js';
+import { voices } from './descent.js';
+import { atlasProgressFor, initAtlas } from './atlas-charts.js';
+import { fromScroll, toScroll } from './voyage-scroll.js';
 import {
   chartWidth,
   chartHeight,
@@ -170,6 +172,7 @@ export function initVoyage() {
     measurePending = true,
     instant = true;
   let previousScene = "";
+  const renderAtlas = initAtlas(stage, seek);
   function render(p) {
     const phone = geometry.width <= 700;
     const approach = smooth(ramp(p, 0.001, 0.075));
@@ -232,7 +235,9 @@ export function initVoyage() {
         ),
       );
     }
+    const folioMix = renderAtlas(p, geometry.width, geometry.stageHeight, reduced.matches);
     opacity("chart", chartOpacity);
+    opacity("map", 1 - folioMix);
     transform("chart", "none");
     const pointIndex = chartProgress * (routeSamples.length - 1),
       lo = Math.floor(pointIndex),
@@ -280,7 +285,7 @@ export function initVoyage() {
     opacity("pencil-comparison", fade(p, 0.34, 0.358, 0.574, 0.605));
     enable(nodes["pencil-comparison"], p >= 0.355 && p <= 0.585);
     opacity("opening", fade(p, 0.30, 0.31, 0.32, 0.345));
-    opacity("hotspot", fade(p, 0.29, 0.31, 0.585, 0.61));
+    opacity("hotspot", fade(p, 0.29, 0.31, 0.585, 0.61) * (1 - folioMix));
     enable(nodes.hotspot, p >= 0.31 && p <= 0.595);
     landmarkNodes.forEach((node, i) => {
       style(
@@ -330,7 +335,7 @@ export function initVoyage() {
         "The Pequod leaves the island for the wintry Atlantic.",
       ],
       [
-        "CHAPTER 28 / SOUTHWARD",
+        "CHAPTERS 28–29 / SOUTHWARD",
         "Leaving winter.",
         "With each degree of latitude, the cold falls astern.",
       ],
@@ -347,15 +352,15 @@ export function initVoyage() {
       [
         "CHAPTER 51 / CAPE VERDE",
         "Off Cape Verde.",
-        "The voyage continues beyond this chart.",
+        "The next ground lies across the South Atlantic.",
       ],
     ];
     text(waypoint.index, labels[index][0]);
     text(waypoint.title, labels[index][1]);
     text(waypoint.note, labels[index][2]);
-    opacity("chart-waypoint", fade(p, 0.345, 0.36, 0.6, 0.615));
+    opacity("chart-waypoint", fade(p, 0.345, 0.36, 0.6, 0.615) * (1 - folioMix));
     opacity("map-caption", 0);
-    opacity("archive-map-credit", chartOpacity * smooth(ramp(p, .299, .304)));
+    opacity("archive-map-credit", chartOpacity * smooth(ramp(p, .299, .304)) * (1 - folioMix));
     opacity("transition-copy", fade(p, 0.7, 0.715, 0.72, 0.733));
     const black = smooth(ramp(p,.72,.855));
     opacity("descent-darkness", black);
@@ -513,7 +518,9 @@ export function initVoyage() {
     schedule();
   }
   function handleHash() {
-    if (location.hash === "#chart") seek(0.315);
+    const atlasMatch = /^#atlas-([1-9]|1[0-7])$/.exec(location.hash);
+    if (atlasMatch) seek(atlasProgressFor(Number(atlasMatch[1])));
+    else if (location.hash === "#chart") seek(0.315);
     else if (location.hash === "#harbor") seek(0.235);
     else {
       instant = true;
