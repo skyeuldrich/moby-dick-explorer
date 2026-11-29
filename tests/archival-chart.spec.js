@@ -8,15 +8,21 @@ test('the joined chart uses the documented 1851 Maury scan and links its source'
   await page.goto('/#atlas-5');
   const rasters = await page.locator('.maury-map image').evaluateAll(images =>
     [...new Set(images.map(image => image.href.baseVal))]);
-  expect(rasters).toHaveLength(1);
-  expect(rasters[0]).toMatch(/maury-1851-whale-chart\.webp$/);
-  const response = await page.request.get(rasters[0]);
-  expect(response.ok()).toBe(true);
+  expect(rasters.map(url => url.split('/').at(-1))).toEqual([
+    'maury-1851-whale-chart.webp',
+    'maury-1851-new-england.webp',
+  ]);
   const manifest = JSON.parse(readFileSync('public/assets/archive/manifest.json'));
-  const asset = manifest.assets.find(entry => entry.file === rasters[0].split('/').at(-1));
-  expect(createHash('sha256').update(await response.body()).digest('hex')).toBe(asset.sha256);
+  const record = 'https://collections.leventhalmap.org/search/commonwealth:x633f952x';
+  for (const url of rasters) {
+    const response = await page.request.get(url);
+    expect(response.ok()).toBe(true);
+    const asset = manifest.assets.find(entry => entry.file === url.split('/').at(-1));
+    expect(createHash('sha256').update(await response.body()).digest('hex')).toBe(asset.sha256);
+    expect(asset.canonicalUrl).toBe(record);
+  }
   await page.locator('.about-button').first().click();
-  await expect(page.locator('#notes a').filter({hasText: /original chart/})).toHaveAttribute('href', asset.canonicalUrl);
+  await expect(page.locator('#notes a').filter({hasText: /original chart/})).toHaveAttribute('href', record);
   await expect(page.locator('#notes a[href*="npgallery.nps.gov"]')).toHaveCount(1);
   await expect(page.locator('#notes')).toContainText(/150.*250/);
   await expect(page.locator('#notes')).toContainText(/editorial dramatization/i);

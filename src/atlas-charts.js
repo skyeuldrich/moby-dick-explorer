@@ -4,9 +4,19 @@ import { stages } from './atlas-itinerary.js';
 // 30° W meridians meet at x=0. Shear the scan to level its equator
 // and straighten the meridians, then clip away the marginal tick marks.
 const tileWidth = 922;
-const chartURL = (import.meta.env?.BASE_URL ?? '/') + 'assets/archive/maury-1851-whale-chart.webp';
+const archiveURL = (import.meta.env?.BASE_URL ?? '/') + 'assets/archive/';
+const chartURL = archiveURL + 'maury-1851-whale-chart.webp';
+// Native IIIF crop at (8050, 2300), registered to the same source pixels.
+const cropURL = archiveURL + 'maury-1851-new-england.webp';
+const scanUnits = pixels => pixels * 1000 / 10536;
+const openingDetail = `<image class="maury-opening-detail" href="${cropURL}"
+    x="${scanUnits(8050)}" y="${scanUnits(2300)}"
+    width="${scanUnits(1750)}" height="${scanUnits(1400)}"/>`;
 const sheet = x => `<svg x="${x}" y="54" width="${tileWidth + .04}" height="596" viewBox="0 54 ${tileWidth + .04} 596" overflow="hidden">
-  <image href="${chartURL}" width="1000" height="709.13" transform="matrix(1 -.0047 .0046 1 -43.8 .20)"/>
+  <g transform="matrix(1 -.0047 .0046 1 -43.8 .20)">
+    <image href="${chartURL}" width="1000" height="709.13"/>
+    ${x < 0 ? openingDetail : ''}
+  </g>
 </svg>`;
 
 // Each incoming curve extends the preceding stroke. Camera frames describe
