@@ -1,6 +1,6 @@
 # Moby-Dick Explorer — current status
 
-**Updated November 28, 2026 (Eastern).** This is the first file to read when resuming work. The prior v0.x briefs and dated “next push” documents record earlier work.
+**Updated November 29, 2026 (Eastern).** This is the first file to read when resuming work. The prior v0.x briefs and dated “next push” documents record earlier work.
 
 ## What exists on `main`
 
@@ -8,10 +8,10 @@
 - Unified candlelit desk artwork for desktop/phone, with an authentic **1887** whalemen's agreement inspector, an **1842–44** *Indian Chief* logbook inspector, and Thomas Beale's **1839** sperm-whale plate in the desk inspector. The redundant cream-colored anatomy interlude was removed. [PR #22](https://github.com/skyeuldrich/moby-dick-explorer/pull/22).
 - A candle-linked inspection of the historical Roake & Varty whale-utility print. The available 800 × 697 image is **not** a verified high-resolution or CC0 scan; its credited noncommercial use and limits are documented. A full whale-to-candle animation **has not been built**. [PR #24](https://github.com/skyeuldrich/moby-dick-explorer/pull/24).
 - Barber's 1839 Nantucket harbor image, gulls, improved engraved wave continuity, and candlelight reframed around the wick. [PR #29](https://github.com/skyeuldrich/moby-dick-explorer/pull/29).
-- The **three-ocean Pequod atlas** covers all 17 stages on five verified historical sheets. Narrative evidence and reconstructed voyage are selectable throughout the maps. The opening Heather sheet retains its waypoint lettering and Ahab’s erasable graphite. [Issue #27](https://github.com/skyeuldrich/moby-dick-explorer/issues/27) · [Chart provenance](asset-sources.md#three-ocean-pequod-atlas).
+- One red line traces all 17 stages on Maury’s 1851 *Whale Chart*, joined at 30° west. At Plate Ground, scrolling revises and rewinds Ahab’s pencil marks. The harbor pairs Ishmael’s first quotation with the sourced 1774 fleet statistic. [PR #34](https://github.com/skyeuldrich/moby-dick-explorer/pull/34) · [Chart provenance](asset-sources.md#three-ocean-pequod-atlas).
 - Three separate Ahab passages (Chapters 41, 37, 132) emerging with increasing depth and vanishing into a pure-black interval before the whale-and-squid reveal. Three biological deep-sea creatures and the painterly encounter remain. [PR #23](https://github.com/skyeuldrich/moby-dick-explorer/pull/23).
 
-The preceding work is **merged**; do not assign it again because an old brief contains unchecked boxes. The atlas Playwright suite covers desktop and phone layouts, all sheet turns, travel in both directions, map layers, keyboard itinerary, and reduced motion. Check the deployment workflow for the latest production status.
+The preceding work is **merged**. The voyage tests cover all 17 stage links, the Atlantic turn, reversible pencil marks, keyboard scrolling and reduced motion. [Deployment workflow](https://github.com/skyeuldrich/moby-dick-explorer/actions/workflows/pages.yml).
 
 ## Active work / review gates
 
