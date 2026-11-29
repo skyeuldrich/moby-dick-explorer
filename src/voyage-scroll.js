@@ -1,7 +1,7 @@
-// Give the additional folios physical scroll distance while preserving the
+// Give the continuous chart physical scroll distance while preserving the
 // original scene anchors and the threefold pacing of the descent.
-export const atlasStart = .602;
-export const atlasEnd = .614;
+export const atlasStart = .30;
+export const atlasEnd = .60;
 const atlasDistance = .84;
 const atlasScale = 1 + atlasDistance / (atlasEnd - atlasStart);
 const totalDistance = 1.56 + atlasDistance;

@@ -1,212 +1,58 @@
-import { test, expect } from "@playwright/test";
-import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { test, expect } from '@playwright/test';
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { atlasProgressFor } from '../src/atlas-charts.js';
+import { seek } from './helpers/seek.js';
 
-import {seek as seek} from "./helpers/seek.js";
-
-test("voyage embeds the documented archival raster and links its institutional record", async ({
-  page,
-}) => {
-  await page.goto("/");
-  const image = page.locator(".chart-engraving");
-  const url = await image.getAttribute("src");
-  expect(url).toContain("/assets/archive/heather-1797-atlantic.webp");
-  const response = await page.request.get(url);
+test('the joined chart uses the documented 1851 Maury scan and links its source', async ({ page }) => {
+  await page.goto('/#atlas-5');
+  const rasters = await page.locator('.maury-map image').evaluateAll(images =>
+    [...new Set(images.map(image => image.href.baseVal))]);
+  expect(rasters).toHaveLength(1);
+  expect(rasters[0]).toMatch(/maury-1851-whale-chart\.webp$/);
+  const response = await page.request.get(rasters[0]);
   expect(response.ok()).toBe(true);
-  const manifest = JSON.parse(
-    readFileSync("public/assets/archive/manifest.json"),
-  );
-  const entry = manifest.assets.find((a) => a.file === url.split("/").at(-1));
-  expect(
-    createHash("sha256")
-      .update(await response.body())
-      .digest("hex"),
-  ).toBe(entry.sha256);
-  expect(entry.canonicalUrl).toBe(
-    "https://collections.leventhalmap.org/search/commonwealth:kk91fr56g",
-  );
-  await expect
-    .poll(() =>
-      image.evaluate(
-        (e) =>
-          e.complete && e.naturalWidth === 4001 && e.naturalHeight === 3031,
-      ),
-    )
-    .toBe(true);
-  await page.locator(".about-button").first().click();
-  await expect(
-    page.getByRole("link", { name: "View the original chart and rights" }),
-  ).toHaveAttribute("href", entry.canonicalUrl);
-  await expect(page.locator("#notes")).toContainText(
-    "No known restrictions on use",
-  );
-  await expect(page.locator("#notes")).not.toContainText("Natural Earth");
+  const manifest = JSON.parse(readFileSync('public/assets/archive/manifest.json'));
+  const asset = manifest.assets.find(entry => entry.file === rasters[0].split('/').at(-1));
+  expect(createHash('sha256').update(await response.body()).digest('hex')).toBe(asset.sha256);
+  await page.locator('.about-button').first().click();
+  await expect(page.locator('#notes a').filter({hasText: /original chart/})).toHaveAttribute('href', asset.canonicalUrl);
+  await expect(page.locator('#notes a[href*="npgallery.nps.gov"]')).toHaveCount(1);
+  await expect(page.locator('#notes')).toContainText(/150.*250/);
+  await expect(page.locator('#notes')).toContainText(/editorial dramatization/i);
 });
 
-for (const viewport of [
-  { width: 1440, height: 900 },
-  { width: 390, height: 844 },
-  { width: 360, height: 640 },
-]) {
-  test(`archival chart fills the moving view and reverses at ${viewport.width}px`, async ({
-    page,
-  }) => {
+for (const viewport of [{ width: 390, height: 844 }, { width: 1440, height: 900 }]) {
+  test(`Atlantic return retains the westward bend and reverses at ${viewport.width}px`, async ({ page }) => {
     await page.setViewportSize(viewport);
-    await page.goto("/");
-    for (const p of [0.3, 0.35, 0.4, 0.47, 0.55, 0.601, 0.47, 0.35]) {
-      await seek(page, p);
-      const scan = await page.locator(".chart-engraving").boundingBox();
-      expect(scan.x).toBeLessThanOrEqual(0.1);
-      expect(scan.y).toBeLessThanOrEqual(0.1);
-      expect(scan.x + scan.width).toBeGreaterThanOrEqual(viewport.width - 0.1);
-      expect(scan.y + scan.height).toBeGreaterThanOrEqual(
-        viewport.height - 0.1,
-      );
-      if (viewport.width <= 700 && p >= 0.36 && p <= 0.55) {
-        const collisions = await page.locator("#route").evaluate((e) => {
-          const b = document
-            .querySelector(".chart-waypoint")
-            .getBoundingClientRect();
-          const length = e.getTotalLength() - Number(e.style.strokeDashoffset);
-          return Array.from({ length: 401 }, (_, i) => {
-            const p = e.getPointAtLength((length * i) / 400);
-            const s = new DOMPoint(p.x, p.y).matrixTransform(e.getScreenCTM());
-            return (
-              s.x > b.left - 2 &&
-              s.x < b.right + 2 &&
-              s.y > b.top - 2 &&
-              s.y < b.bottom + 2
-            );
-          }).filter(Boolean).length;
-        });
-        expect(collisions, "waypoint must not hide the red voyage line").toBe(
-          0,
-        );
-      }
-      if (p >= 0.35 && p <= 0.55) {
-        const tip = await page.locator("#route").evaluate((e) => {
-          const p = e.getPointAtLength(
-            e.getTotalLength() - Number(e.style.strokeDashoffset),
-          );
-          const screen = new DOMPoint(p.x, p.y).matrixTransform(
-            e.getScreenCTM(),
-          );
-          return { x: screen.x, y: screen.y };
-        });
-        expect(tip.x).toBeGreaterThan(20);
-        expect(tip.x).toBeLessThan(viewport.width - 20);
-        expect(tip.y).toBeGreaterThan(40);
-        expect(tip.y).toBeLessThan(viewport.height - 40);
-      }
+    await page.goto('/');
+    const cape = atlasProgressFor(4);
+    const plate = atlasProgressFor(5);
+    const carrol = atlasProgressFor(6);
+    const samples = [cape, (cape + plate) / 2, plate, (plate + carrol) / 2, carrol];
+    async function snapshot() {
+      return page.locator('#route').evaluate(path => {
+        const distance = path.getTotalLength() - Number(path.style.strokeDashoffset);
+        const {x, y} = path.getPointAtLength(distance);
+        return {distance, x, y, camera: path.ownerSVGElement.getAttribute('viewBox')};
+      });
     }
-    await seek(page, 0.47);
-    await expect(page.locator(".chart-waypoint h2")).toHaveText(
-      "Off the Azores.",
-    );
+    const forward = [];
+    for (const p of samples) {
+      await seek(page, p);
+      forward.push(await snapshot());
+    }
+    const bend = forward[2];
+    const visible = await page.locator('#route').evaluate((path, point) => {
+      const {x,y} = new DOMPoint(point.x, point.y).matrixTransform(path.getScreenCTM());
+      return x > 0 && y > 0 && x < innerWidth && y < innerHeight;
+    }, bend);
+    expect(visible).toBe(true);
+    expect(bend.x).toBeLessThan(forward[0].x);
+    expect(bend.x).toBeLessThan(forward[4].x);
+    for (let i = samples.length - 2; i >= 0; i--) {
+      await seek(page, samples[i]);
+      expect(await snapshot()).toEqual(forward[i]);
+    }
   });
 }
-
-test("reduced motion keeps the archival sheet still while its route advances", async ({
-  page,
-}) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/");
-  await seek(page, 0.35);
-  const before = await page.locator(".map").getAttribute("style");
-  const offset = await page
-    .locator("#route")
-    .evaluate((e) => +e.style.strokeDashoffset);
-  await seek(page, 0.55);
-  expect(await page.locator(".map").getAttribute("style")).toBe(before);
-  expect(
-    await page.locator("#route").evaluate((e) => +e.style.strokeDashoffset),
-  ).toBeLessThan(offset);
-});
-
-test("the early voyage begins at Nantucket and reaches named grounds in textual order", async ({
-  page,
-}) => {
-  await page.goto("/#chart");
-  await expect
-    .poll(
-      async () => +(await page.locator(".stage").getAttribute("data-progress")),
-    )
-    .toBeCloseTo(0.315, 3);
-  const route = page.locator("#route");
-  const start = await route.evaluate((e) => {
-    const p = e.getPointAtLength(0);
-    return [p.x, p.y];
-  });
-  const origin = page.locator('[data-waypoint="nantucket"]');
-  await expect(origin).toHaveAttribute("data-chapter", "22");
-  expect(
-    await origin
-      .locator("circle")
-      .evaluate((e) => [+e.getAttribute("cx"), +e.getAttribute("cy")]),
-  ).toEqual(start);
-  await expect(page.locator(".opening .eyebrow")).toContainText("NANTUCKET");
-  await seek(page, 0.35);
-  await expect(page.locator('[data-waypoint="azores"]')).toHaveCSS(
-    "opacity",
-    "0",
-  );
-  await expect(page.locator('[data-waypoint="cape-verde"]')).toHaveCSS(
-    "opacity",
-    "0",
-  );
-  await seek(page, 0.51);
-  await expect(page.locator('[data-waypoint="azores"]')).toHaveCSS(
-    "opacity",
-    "1",
-  );
-  await expect(page.locator('[data-waypoint="cape-verde"]')).toHaveCSS(
-    "opacity",
-    "0",
-  );
-  await seek(page, 0.55);
-  await expect(page.locator('[data-waypoint="azores"] text')).toHaveCSS(
-    "opacity",
-    "0",
-  );
-  await expect(page.locator(".chart-waypoint h2")).toHaveText(
-    "Toward Cape Verde.",
-  );
-  await seek(page, 0.601);
-  await expect(page.locator(".chart-waypoint h2")).toHaveText(
-    "Off Cape Verde.",
-  );
-  await expect(page.locator('[data-waypoint="cape-verde"]')).toHaveCSS(
-    "opacity",
-    "1",
-  );
-  await expect(page.locator(".anatomy-scene")).toHaveCount(0);
-  await seek(page, 0.35);
-  await expect(page.locator('[data-waypoint="azores"]')).toHaveCSS(
-    "opacity",
-    "0",
-  );
-  await page.locator(".about-button").first().click();
-  await expect(page.locator("#notes")).toContainText("Rio de la Plata");
-  await expect(page.locator("#notes")).toContainText(
-    "connecting track and distance offshore are reconstructed",
-  );
-});
-
-test("the reading section offers the complete seventeen-stage itinerary", async ({ page }) => {
-  await page.goto("/#literary");
-  const transcript = page.locator(".route-transcript");
-  await transcript.locator("summary").click();
-  await expect(transcript.locator("li")).toHaveCount(17);
-  await expect(transcript.locator("h3")).toHaveText([
-    "Atlantic Ocean",
-    "Indian Ocean and Sunda",
-    "Western and equatorial Pacific",
-  ]);
-  await expect(transcript.locator("li").nth(4)).toContainText("Río de la Plata");
-  await expect(transcript.locator("li").nth(5)).toContainText("Carrol Ground");
-  await expect(transcript.locator("li").nth(10)).toContainText("Planned passage");
-  await expect(transcript.locator("li").nth(16)).toContainText("longitude is unknown");
-  await expect(transcript.locator("li").nth(4).getByRole("link", { name: "Read chapter 51" }))
-    .toHaveAttribute("href", /link2HCH0051$/);
-});

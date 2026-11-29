@@ -38,6 +38,6 @@ export const harborScene = `<section class="harbor-scene" aria-label="Nantucket 
     ${wave}
     </div>
     ${quotation('harbor-livelihood', 'What wonder, then, that these Nantucketers, born on a beach, should take to the sea for a livelihood!')}
-    ${quotation('harbor-invitation', 'Nantucket! Take out your map and look at it.')}
+    <div class="island-quote harbor-invitation"><p>In 1774, three out of every five New England whaling ships called Nantucket home.</p></div>
   </div>
 </section>`;

@@ -2,12 +2,6 @@ import { initSpeciesLife } from "./abyss.js";
 import { voices } from './descent.js';
 import { atlasProgressFor, initAtlas } from './atlas-charts.js';
 import { fromScroll, toScroll } from './voyage-scroll.js';
-import {
-  chartWidth,
-  chartHeight,
-  chartInterior,
-  routeLandmarks,
-} from "./chart-geometry.js";
 const clamp = (value) => Math.max(0, Math.min(1, value));
 const ramp = (p, a, b) => clamp((p - a) / (b - a));
 const smooth = (value) => value * value * (3 - 2 * value);
@@ -24,8 +18,6 @@ export function initVoyage() {
   const nodes = Object.fromEntries(
     [
       "chart",
-      "opening",
-      "hotspot",
       "transition-copy",
       "abyss-copy",
       "creatures",
@@ -37,11 +29,7 @@ export function initVoyage() {
       "desk-tableau",
       "desk-objects",
       "abyss-return",
-      "map",
-      "chart-waypoint",
-      "pencil-comparison",
       "depth",
-      "map-caption",
       "archive-map-credit",
       "harbor-scene",
       "harbor-art",
@@ -52,57 +40,16 @@ export function initVoyage() {
     ].map((name) => [name, $(`.${name}`)]),
   );
 
-  const route = $("#route");
   const depthValue = $(".depth-value");
   const progressLabel = $(".progress-label");
   const cue = $(".scroll-cue span");
   const marker = $(".depth b");
-  const waypoint = {
-    index: $(".chart-waypoint .eyebrow"),
-    title: $(".chart-waypoint h2"),
-    note: $(".waypoint-note"),
-  };
   const updateSpecies = initSpeciesLife();
   const encounterImage = $(".encounter-image");
   const ocean = $('.ocean');
   const deskPlane = $('.desk-plane');
   const quotes = [...document.querySelectorAll('.descent-quote')];
   const gulls = [...document.querySelectorAll(".engraved-gull")];
-  const landmarkNodes = [...document.querySelectorAll(".route-landmark")];
-  const landmarkLabels = landmarkNodes.map((node) =>
-    node.querySelector("text"),
-  );
-  const length = route.getTotalLength();
-  const routeSamples = Array.from({ length: 257 }, (_, i) =>
-    route.getPointAtLength((length * i) / 256),
-  );
-  const landmarkProgress = routeLandmarks.map(({ point }) => {
-    let best = 0,
-      distance = Infinity;
-    routeSamples.forEach((p, i) => {
-      const d = Math.hypot(p.x - point[0], p.y - point[1]);
-      if (d < distance) {
-        distance = d;
-        best = i;
-      }
-    });
-    return best / 256;
-  });
-  route.style.strokeDasharray = length;
-  const pencils = {
-    first: { group: $(".graphite-first"), path: $('[data-pencil-draw="first"]') },
-    revision: { group: $(".graphite-revision"), path: $('[data-pencil-draw="revision"]') },
-    ground: { group: $(".graphite-ground"), path: $('[data-pencil-draw="ground"]') },
-  };
-  for (const part of Object.values(pencils)) {
-    part.length = part.path.getTotalLength();
-    part.path.style.strokeDasharray = part.length;
-    part.path.style.strokeDashoffset = part.length;
-  }
-  const ghost = $(".graphite-erasure");
-  const comparisonButtons = [...document.querySelectorAll("[data-pencil-choice]")];
-  const pencilAnnouncement = $(".pencil-announcement");
-  let pencilChoice = "scroll";
   const cache = new WeakMap();
   // No selectors, layout reads, inherited custom-property writes or unchanged text writes in a frame.
   function style(node, property, value) {
@@ -115,45 +62,6 @@ export function initVoyage() {
       node.style[property] = value;
       values[property] = value;
     }
-  }
-  // First guess, erasure, substituted course and an uncertain ground.
-  // The 1797 engraving remains unchanged; all marks share the red route's SVG coordinates.
-  function updatePencils(progress) {
-    const phase =
-      pencilChoice === "first" ? 0.36 :
-      pencilChoice === "revised" ? 0.93 : progress;
-    const draw = (a, b) => reduced.matches
-      ? Number(phase >= b)
-      : smooth(ramp(phase, a, b));
-    const firstDraw = draw(0.09, 0.32);
-    const erased = draw(0.39, 0.55);
-    const secondDraw = draw(0.47, 0.72);
-    const groundDraw = draw(0.73, 0.91);
-    const firstAlpha = firstDraw * (1 - erased);
-    style(pencils.first.group, "opacity", firstAlpha.toFixed(3));
-    style(pencils.first.path, "strokeDashoffset",
-      (pencils.first.length * (1 - firstDraw)).toFixed(2));
-    style(ghost, "opacity", (erased * 0.2).toFixed(3));
-    style(pencils.revision.group, "opacity", secondDraw.toFixed(3));
-    style(pencils.revision.path, "strokeDashoffset",
-      (pencils.revision.length * (1 - secondDraw)).toFixed(2));
-    style(pencils.ground.group, "opacity", groundDraw.toFixed(3));
-    style(pencils.ground.path, "strokeDashoffset",
-      (pencils.ground.length * (1 - groundDraw)).toFixed(2));
-  }
-  for (const button of comparisonButtons) {
-    button.addEventListener("click", () => {
-      pencilChoice = button.dataset.pencilChoice;
-      for (const choice of comparisonButtons) {
-        choice.setAttribute("aria-pressed", String(choice === button));
-      }
-      pencilAnnouncement.textContent = pencilChoice === "first"
-        ? "Showing the first conjectural pencil course."
-        : pencilChoice === "revised"
-          ? "Showing an erased conjecture and a substituted course."
-          : "Pencil revisions follow your scroll position.";
-      render(current);
-    });
   }
   const opacity = (name, value) =>
     style(nodes[name], "opacity", value.toFixed(4));
@@ -172,12 +80,11 @@ export function initVoyage() {
     measurePending = true,
     instant = true;
   let previousScene = "";
-  const renderAtlas = initAtlas(stage, seek);
+  const renderAtlas = initAtlas(stage);
   function render(p) {
     const phone = geometry.width <= 700;
     const approach = smooth(ramp(p, 0.001, 0.075));
     const exposure = smooth(ramp(p, .019, .093));
-    const chartProgress = ramp(p, 0.3, 0.6);
     // The completed chart sinks continuously into ocean darkness.
     const chartOpacity = fade(p, 0.26, 0.267, 0.605, 0.72);
     opacity("candle-scene", 1 - smooth(ramp(p, 0.185, 0.204)));
@@ -235,132 +142,9 @@ export function initVoyage() {
         ),
       );
     }
-    const folioMix = renderAtlas(p, geometry.width, geometry.stageHeight, reduced.matches);
+    renderAtlas(p, geometry.width, geometry.stageHeight, reduced.matches);
     opacity("chart", chartOpacity);
-    opacity("map", 1 - folioMix);
-    transform("chart", "none");
-    const pointIndex = chartProgress * (routeSamples.length - 1),
-      lo = Math.floor(pointIndex),
-      hi = Math.min(routeSamples.length - 1, lo + 1),
-      f = pointIndex - lo;
-    const point = {
-      x: routeSamples[lo].x * (1 - f) + routeSamples[hi].x * f,
-      y: routeSamples[lo].y * (1 - f) + routeSamples[hi].y * f,
-    };
-    const scale = reduced.matches
-      ? Math.min(
-          geometry.width / chartWidth,
-          geometry.stageHeight / chartHeight,
-        )
-      : Math.max(
-          phone ? 1.8 : 2.2,
-          geometry.width / (chartInterior.right - chartInterior.left),
-          geometry.stageHeight / (chartInterior.bottom - chartInterior.top),
-        );
-    // Keep actual paper beneath the viewport, including at the ends of the leg.
-    const tx = reduced.matches
-      ? (geometry.width - chartWidth * scale) / 2
-      : Math.max(
-          geometry.width - chartInterior.right * scale,
-          Math.min(
-            -chartInterior.left * scale,
-            geometry.width * 0.47 - point.x * scale,
-          ),
-        );
-    const ty = reduced.matches
-      ? (geometry.stageHeight - chartHeight * scale) / 2
-      : Math.max(
-          geometry.stageHeight - chartInterior.bottom * scale,
-          Math.min(
-            -chartInterior.top * scale,
-            geometry.stageHeight * 0.53 - point.y * scale,
-          ),
-        );
-    transform(
-      "map",
-      `translate3d(${tx.toFixed(2)}px,${ty.toFixed(2)}px,0) scale(${scale})`,
-    );
-    style(route, "strokeDashoffset", (length * (1 - chartProgress)).toFixed(2));
-    updatePencils(chartProgress);
-    opacity("pencil-comparison", fade(p, 0.34, 0.358, 0.574, 0.605));
-    enable(nodes["pencil-comparison"], p >= 0.355 && p <= 0.585);
-    opacity("opening", fade(p, 0.30, 0.31, 0.32, 0.345));
-    opacity("hotspot", fade(p, 0.29, 0.31, 0.585, 0.61) * (1 - folioMix));
-    enable(nodes.hotspot, p >= 0.31 && p <= 0.595);
-    landmarkNodes.forEach((node, i) => {
-      style(
-        node,
-        "opacity",
-        (i === 0
-          ? 1
-          : smooth(
-              ramp(
-                chartProgress,
-                landmarkProgress[i] - 0.025,
-                landmarkProgress[i],
-              ),
-            )
-        ).toFixed(4),
-      );
-      // Keep visited dots; let the active leg's labels breathe on a small screen.
-      style(
-        landmarkLabels[i],
-        "opacity",
-        (
-          1 -
-          smooth(
-            ramp(
-              chartProgress,
-              landmarkProgress[i] + 0.03,
-              landmarkProgress[i] + 0.12,
-            ),
-          )
-        ).toFixed(4),
-      );
-    });
-    const index =
-      chartProgress < 0.07
-        ? 0
-        : chartProgress < landmarkProgress[1] - 0.1
-          ? 1
-          : chartProgress < landmarkProgress[1] + 0.06
-            ? 2
-            : chartProgress < 0.95
-              ? 3
-              : 4;
-    const labels = [
-      [
-        "CHAPTER 22 / CHRISTMAS",
-        "Nantucket. Departure.",
-        "The Pequod leaves the island for the wintry Atlantic.",
-      ],
-      [
-        "CHAPTERS 28–29 / SOUTHWARD",
-        "Leaving winter.",
-        "With each degree of latitude, the cold falls astern.",
-      ],
-      [
-        "CHAPTER 51 / THE AZORES",
-        "Off the Azores.",
-        "Cruising offshore; no port call is narrated.",
-      ],
-      [
-        "CHAPTER 51 / SOUTHWARD",
-        "Toward Cape Verde.",
-        "The second named ground lies farther south.",
-      ],
-      [
-        "CHAPTER 51 / CAPE VERDE",
-        "Off Cape Verde.",
-        "The next ground lies across the South Atlantic.",
-      ],
-    ];
-    text(waypoint.index, labels[index][0]);
-    text(waypoint.title, labels[index][1]);
-    text(waypoint.note, labels[index][2]);
-    opacity("chart-waypoint", fade(p, 0.345, 0.36, 0.6, 0.615) * (1 - folioMix));
-    opacity("map-caption", 0);
-    opacity("archive-map-credit", chartOpacity * smooth(ramp(p, .299, .304)) * (1 - folioMix));
+    opacity("archive-map-credit", chartOpacity * smooth(ramp(p,.299,.304)));
     opacity("transition-copy", fade(p, 0.7, 0.715, 0.72, 0.733));
     const black = smooth(ramp(p,.72,.855));
     opacity("descent-darkness", black);
@@ -520,7 +304,7 @@ export function initVoyage() {
   function handleHash() {
     const atlasMatch = /^#atlas-([1-9]|1[0-7])$/.exec(location.hash);
     if (atlasMatch) seek(atlasProgressFor(Number(atlasMatch[1])));
-    else if (location.hash === "#chart") seek(0.315);
+    else if (location.hash === "#chart") seek(atlasProgressFor(1));
     else if (location.hash === "#harbor") seek(0.235);
     else {
       instant = true;
@@ -531,12 +315,21 @@ export function initVoyage() {
   $(".return").addEventListener("click", (event) => {
     event.preventDefault();
     history.pushState(null, "", "#chart");
-    seek(0.315);
-    nodes.hotspot.focus({ preventScroll: true });
+    seek(atlasProgressFor(1));
+    section.focus({ preventScroll: true });
+  });
+  // After returning from the reading, focus sits on the tall voyage section.
+  // Page its document viewport consistently while that section owns focus.
+  section.addEventListener("keydown", event => {
+    if (event.target !== section || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.key !== "PageDown" && event.key !== "PageUp") return;
+    event.preventDefault();
+    const direction = event.key === "PageDown" ? 1 : -1;
+    scrollBy({ top: direction * stage.offsetHeight * .9, behavior: "instant" });
   });
   const discovery = $("#discovery");
   const notes = $("#notes");
-  nodes.hotspot.onclick = () => discovery.showModal();
+  $(".chart-reading").onclick = () => discovery.showModal();
   document
     .querySelectorAll(".about-button,.evidence-button")
     .forEach((button) => {
