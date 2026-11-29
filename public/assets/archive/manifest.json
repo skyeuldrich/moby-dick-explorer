@@ -335,6 +335,35 @@
       "bytes": 999726,
       "processing": "Full IIIF JPEG resized proportionally using ImageMagick and encoded as WebP (quality 85). No crop, color adjustments, or retouching.",
       "use": "Pacific folio, stages 15–17. Pacific-centered thematic Mercator sheet with the equator drawn across the basin. Its colored whale-distribution areas are historical data, independent of the novel."
+    },
+    {
+      "id": "maury-1851-new-england",
+      "file": "maury-1851-new-england.webp",
+      "title": "Whale chart (preliminary sketch)",
+      "creator": "M. F. Maury, U.S. Navy, National Observatory",
+      "publicationYear": 1851,
+      "sourceInstitution": "Boston Public Library, Norman B. Leventhal Map & Education Center",
+      "canonicalUrl": "https://collections.leventhalmap.org/search/commonwealth:x633f952x",
+      "sourceFileUrl": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:x633f9536/8050,2300,1750,1400/full/0/default.jpg",
+      "rights": "No known copyright restrictions. No known restrictions on use.",
+      "rightsEvidenceUrl": "https://ark.digitalcommonwealth.org/ark:/50959/x633f952x/manifest",
+      "nativeDimensions": [
+        10536,
+        7472
+      ],
+      "sourceDimensions": [
+        1750,
+        1400
+      ],
+      "dimensions": [
+        1750,
+        1400
+      ],
+      "sourceSha256": "0ebc530cf7ddd7abe6356b34f97b4454453c4356d79a9ac73ecff03d93daa249",
+      "sha256": "e237d76c845feb091e8bbaf85ef534070d7954219f48a6ca2e0dc0139e4e8222",
+      "bytes": 121734,
+      "processing": "Native-resolution IIIF crop encoded as WebP (quality 90) with feathered edges for registration over the full scan.",
+      "use": "Opening New England detail of the joined voyage chart, including Boston and Cape Cod."
     }
   ]
 }
