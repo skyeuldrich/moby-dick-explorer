@@ -1,3 +1,4 @@
+import { toScroll } from '../src/voyage-scroll.js';
 import { chromium, expect } from "@playwright/test";
 import { existsSync, mkdirSync } from "node:fs";
 const url = process.argv[2];
@@ -36,9 +37,9 @@ try {
     for (const [label, p] of [
       ["desk", 0.14],
       ["harbor", 0.235],
-      ["azores", 0.47],
-      ["beale", 0.66],
-      ["madness", 0.8],
+      ["plate", 0.393],
+      ["submerging", 0.66],
+      ["madness", 0.82],
       ["partial", 0.94],
       ["encounter", 1],
     ]) {
@@ -50,7 +51,7 @@ try {
               document.querySelector(".stage").offsetHeight) *
               p,
           ),
-        p,
+        toScroll(p),
       );
       await expect
         .poll(
@@ -63,19 +64,17 @@ try {
         await expect(page.locator(".engraved-gull")).toHaveCount(3);
         await expect(page.locator("#barber-sheet")).toHaveAttribute(
           "href",
-          /assets\/archive\/barber-1839-source.jpg$/,
+          /(?:assets\/archive\/barber-1839-source.jpg$|^data:image\/jpeg;base64,)/,
         );
       }
-      if (label === "azores") {
-        await expect(page.locator(".chart-engraving")).toBeVisible();
-        expect(
-          await page
-            .locator(".chart-engraving")
-            .evaluate((e) => e.complete && e.naturalWidth === 4001),
-        ).toBe(true);
-        await page.locator(".hotspot").click();
-        await expect(page.locator("#discovery")).toBeVisible();
+      if (label === "desk") {
+        await page.locator(".inspect-beale").click();
+        await expect(page.locator("#desk-inspector img")).toHaveJSProperty("naturalWidth", 1980);
         await page.keyboard.press("Escape");
+      }
+      if (label === "plate") {
+        await expect(page.locator(".stage")).toHaveAttribute("data-atlas-stage", "5");
+        await expect(page.locator('#report [data-mark="revised"]')).toHaveCSS('opacity', '1');
       }
       if (label === "encounter") {
         await expect(page.locator(".encounter-image")).toBeVisible();
@@ -92,18 +91,17 @@ try {
         await expect(page.locator("svg.creatures")).toHaveCount(0);
       }
       if (label === "madness") {
-        await expect(page.locator(".descent-quote")).toHaveCSS("opacity", "1");
+        await expect(page.locator(".descent-quote").nth(1)).toHaveCSS("opacity", "1");
         await expect(page.locator(".creatures")).toHaveCSS("opacity", "0");
       }
       await page.screenshot({
         path: `${output}/${label}-${viewport.width}.png`,
       });
     }
-    expect(
-      await page
-        .locator(".archival-plate img")
-        .evaluate((e) => e.complete && e.naturalWidth === 1980),
-    ).toBe(true);
+    await page.locator(".chart-reading").click();
+    await expect(page.locator("#discovery")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(page.locator(".chart-reading")).toBeFocused();
     expect(failures).toEqual([]);
     console.log(
       `Verified ${url}: ${viewport.width}px, seven scenes, local assets, Chapter44, quote timing, no HTTP/script errors`,

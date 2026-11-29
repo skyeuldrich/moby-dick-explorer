@@ -34,19 +34,13 @@ for (const viewport of [
     await seek(page, 0.35);
     await expect(page.locator(".archive-map-credit")).toBeInViewport();
     await expect(page.locator(".archive-map-credit")).toContainText(
-      "1797",
+      "1851",
     );
     await expect(page.getByRole("heading", { name: "Moby-Dick: the voyage" })).toHaveCount(1);
     await expect(page.locator(".opening h1")).toHaveClass(/visually-hidden/);
     const start = await page
       .locator("#route")
       .evaluate((e) => +getComputedStyle(e).strokeDashoffset.replace("px", ""));
-    await page.getByRole("button", { name: /01 \/ A DISCOVERY/ }).click();
-    await expect(page.locator("#discovery")).toBeVisible();
-    await page.keyboard.press("Escape");
-    await expect(page.locator("#discovery")).not.toBeVisible();
-    await expect(page.locator(".hotspot")).toBeFocused();
-    await page.locator(".hotspot").blur();
     await page.screenshot({ path: `test-results/chart-${viewport.width}.png` });
     await seek(page, 0.5);
     expect(
@@ -126,14 +120,12 @@ test("keyboard skip and reduced motion retain literary content", async ({
       .evaluate((e) => getComputedStyle(e).animationName),
   ).toBe("none");
   await page.getByRole("link", { name: "Return to the chart" }).click();
-  await expect(page.locator(".hotspot")).toBeFocused();
-  await expect(page.locator(".hotspot")).toBeInViewport();
-  await expect(page.locator(".chart")).toHaveCSS("transform", "none");
-  expect(
-    await page
-      .locator(".archival-map")
-      .evaluate((e) => getComputedStyle(e).transform),
-  ).not.toBe("none");
+  await expect(page.locator("#voyage")).toBeFocused();
+  const previousY = await page.evaluate(() => scrollY);
+  await page.keyboard.press("PageDown");
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(previousY);
+  await page.keyboard.press("PageUp");
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeLessThanOrEqual(previousY + 1);
   await expect(page.locator(".organism-angler").first()).toHaveCSS(
     "animation-name",
     "none",

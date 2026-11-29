@@ -46,6 +46,6 @@ test('chart remains drawn around the descent handoff on desktop',async({page})=>
  for(const p of [.604,.605,.606,.62,.606,.605,.604]){
   await seek(page,p);
   expect(await page.locator('.chart').evaluate(e=>Number(getComputedStyle(e).opacity))).toBeGreaterThan(.9);
-  expect(await page.locator('.chart-engraving').evaluate(e=>e.complete&&e.naturalWidth>0)).toBe(true);
+  await expect(page.locator('#route')).toHaveCSS('stroke-dashoffset', '0px');
  }
 });

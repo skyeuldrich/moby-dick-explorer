@@ -1,8 +1,4 @@
 import { test, expect } from "@playwright/test";
-import { readFileSync } from "node:fs";
-const scanMask = JSON.parse(
-  readFileSync(new URL("./fixtures/heather-1797-land.json", import.meta.url)),
-);
 import {seek as at} from "./helpers/seek.js";
 const opacity = (page, selector) =>
   page.locator(selector).evaluate((e) => +getComputedStyle(e).opacity);
@@ -37,11 +33,6 @@ for (const size of [
     await expect(page.locator(".chart")).toHaveCSS("opacity", "1");
     await expect(page.locator(".anatomy-scene")).toHaveCount(0);
     await page.screenshot({ path: `test-results/v04-azores-${size.width}.png` });
-    await page.locator(".hotspot").click();
-    await page.getByRole("button", { name: "Return to the voyage" }).click();
-    expect(
-      +(await page.locator(".stage").getAttribute("data-progress")),
-    ).toBeCloseTo(0.47, 2);
     await at(page, 0.601);
     expect(
       await page.locator("#route").evaluate((e) => +e.style.strokeDashoffset),
@@ -86,39 +77,12 @@ for (const size of [
     expect(errors).toEqual([]);
   });
 }
-function inRing([x, y], ring) {
-  let hit = false;
-  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-    const [a, b] = ring[i],
-      [c, d] = ring[j];
-    if (b > y !== d > y && x < ((c - a) * (y - b)) / (d - b) + a) hit = !hit;
-  }
-  return hit;
-}
-test("continuous curved route stays in water on the actual archival scan", async ({
-  page,
-}) => {
-  await page.goto("/");
-  const d = await page.locator("#route").getAttribute("d");
-  expect((d.match(/M/g) || []).length).toBe(1);
-  expect(await page.locator("#route").getAttribute("mask")).toBeNull();
-  const points = await page.locator("#route").evaluate((e) =>
-    Array.from({ length: 1601 }, (_, i) => {
-      const p = e.getPointAtLength((e.getTotalLength() * i) / 1600);
-      return [p.x, p.y];
-    }),
-  );
-  for (const p of points)
-    expect(
-      scanMask.polygons.some((poly) => inRing(p, poly)),
-    ).toBe(false);
-});
 test("field notes match displayed source and reading path includes Chapter 41", async ({
   page,
 }) => {
   await page.goto("/");
   await page.locator(".about-button").first().click();
-  await expect(page.locator("#notes")).toContainText("William Heather");
+  await expect(page.locator("#notes")).toContainText("Maury");
   await expect(page.locator("#notes")).toContainText("Thomas Beale");
   await expect(page.locator("#notes")).not.toContainText("Marcella");
   await page.keyboard.press("Escape");

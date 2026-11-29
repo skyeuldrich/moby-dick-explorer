@@ -32,7 +32,8 @@ for (const viewport of [
     await expect(page.locator(".harbor-livelihood")).toContainText("take to the sea for a livelihood!");
     await at(page, 0.25);
     await expect(page.locator(".harbor-invitation")).toHaveCSS("opacity", "1");
-    await expect(page.locator(".harbor-invitation")).toContainText("Nantucket! Take out your map and look at it.");
+    await expect(page.locator(".harbor-invitation")).toContainText("In 1774, three out of every five New England whaling ships called Nantucket home.");
+    await expect(page.locator("blockquote.harbor-invitation, .harbor-invitation cite")).toHaveCount(0);
     await expect(page.locator(".harbor-livelihood")).toHaveCSS("opacity", "0");
     await expect(page.locator(".harbor-copy, .harbor-note")).toHaveCount(0);
     await at(page, 0.28);
