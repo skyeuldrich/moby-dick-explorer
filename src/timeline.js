@@ -318,6 +318,15 @@ export function initVoyage() {
     seek(atlasProgressFor(1));
     section.focus({ preventScroll: true });
   });
+  // After returning from the reading, focus sits on the tall voyage section.
+  // Page its document viewport consistently while that section owns focus.
+  section.addEventListener("keydown", event => {
+    if (event.target !== section || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.key !== "PageDown" && event.key !== "PageUp") return;
+    event.preventDefault();
+    const direction = event.key === "PageDown" ? 1 : -1;
+    scrollBy({ top: direction * stage.offsetHeight * .9, behavior: "instant" });
+  });
   const discovery = $("#discovery");
   const notes = $("#notes");
   $(".chart-reading").onclick = () => discovery.showModal();
