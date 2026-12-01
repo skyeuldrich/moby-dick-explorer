@@ -1,3 +1,4 @@
+import { chartGraphite, initGraphite } from './chart-graphite.js';
 import { stages } from './atlas-itinerary.js';
 
 // Chart units are thousandths of the original sheet width. The two inner
@@ -45,23 +46,14 @@ const titles = {
   10: 'Sunda Strait · Java Head',
   11: 'Java Sea · Ahab plans a northward passage',
   12: 'Philippine waters · inferred passage',
-  17: 'Season-on-the-Line · Equatorial Pacific',
+  17: 'Equatorial Pacific · the following season',
 };
 const holdEnd = .394;
 export const atlasProgressFor = number => stops[number - 1][0];
-const circle = 'M -7 -2 C -5 -7 6 -7 9 -3 S 8 3 2 4 S -10 4 -7 -2';
-const mark = (name, d) => `<path data-mark="${name}" d="${d}" pathLength="1" stroke-dasharray="1" />`;
 export const atlasCharts = `<svg class="maury-map" role="img" aria-label="The reconstructed Pequod voyage on Maury’s 1851 Whale Chart">
   <defs><linearGradient id="route-ink" gradientUnits="userSpaceOnUse" x1="550" x2="630"><stop stop-color="#aa2a20"/><stop offset="1" stop-color="#aa2a20" stop-opacity="0"/></linearGradient></defs>
   ${sheet(-tileWidth)}${sheet(0)}
-  <g id="report" transform="translate(-46 488) rotate(-7)">
-    <text x="-6" y="-7" transform="skewX(-6)">sperm?</text>
-    <path class="rubbed-graphite" d="M -6 -3 Q -2 -8 6 -5"/>
-    ${mark('first', circle)}
-    ${mark('pressure', 'M -7 1 Q -10 -5 -2 -6')}
-    ${mark('scratch', 'M -6 -8 l 18 -1.4 -16 2.2')}
-    ${mark('revised', 'M -3 -2 C 0 -7 11 -6 13 -2 S 8 4 3 4 S -6 3 -3 -2')}
-  </g>
+  ${chartGraphite}
   <path id="route" d="${stops.map(stop => stop[1]).join(' ')}"/>
 </svg><p class="ground-caption"></p>`;
 const unit = n => Math.max(0, Math.min(1,n));
@@ -80,13 +72,11 @@ export function initAtlas(stage) {
   });
   const total = lengths.at(-1);
   route.style.strokeDasharray = total;
-  const report = svg.querySelector('#report');
-  const marks = [...report.querySelectorAll('[data-mark]')].map(path => ({
-    path, name: path.dataset.mark,
-    window: { first: [.11, .26], pressure: [.31, .39], scratch: [.44, .52], revised: [.80, .94] }[path.dataset.mark],
-  }));
-  const smudge = report.querySelector('.rubbed-graphite');
-  const word = report.querySelector('text');
+  const drawPlate = initGraphite(svg.querySelector('#report'));
+  const drawEquator = initGraphite(svg.querySelector('#equator-notes'));
+  const plateArrival = atlasProgressFor(5);
+  const equatorApproach = atlasProgressFor(16);
+  const equatorArrival = atlasProgressFor(17);
   return (progress, w, h, reduced) => {
     let next = stops.findIndex(stop => stop[0] > progress);
     if (next < 0) next = stops.length-1;
@@ -109,16 +99,9 @@ export function initAtlas(stage) {
     const title = titles[active] ?? stages[active-1].title;
     if (caption.textContent !== title) caption.textContent = title;
     caption.style.opacity = reduced || prev === next ? 1 : Math.max(1-unit(t/.32),unit((t-.70)/.30));
-    const phase = unit((progress-atlasProgressFor(5))/(holdEnd-atlasProgressFor(5)));
-    const beat = (a,b) => reduced ? Number(phase >= b) : ease(unit((phase-a)/(b-a)));
-    const erased = beat(.60,.74);
-    smudge.style.opacity = erased * .20;
-    word.style.opacity = beat(.01,.10);
-    for (const { path, name, window } of marks) {
-      const draw = beat(...window);
-      path.style.strokeDashoffset = 1 - draw;
-      path.style.opacity = draw > 0 ? 1 : 0;
-      if (name === 'first') path.style.opacity = draw * (1 - .77 * erased);
-    }
+    const platePhase = (progress - plateArrival) / (holdEnd - plateArrival);
+    const equatorPhase = (progress - equatorApproach) / (equatorArrival - equatorApproach);
+    drawPlate(reduced ? Number(active >= 5) : platePhase);
+    drawEquator(reduced ? (active >= 17 ? 1 : active === 16 ? .61 : 0) : equatorPhase);
   };
 }
