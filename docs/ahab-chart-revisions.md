@@ -14,18 +14,18 @@ Use the existing pause in the chart’s travel. Keep the pencil strokes on the p
 
 | Beat | What appears | What the reader should be able to infer |
 | --- | --- | --- |
-| 1. Read a log | A small tick in open water near Plate Ground. Ahab writes *seen*, pauses, then adds *when?* nearby. | A crew reported whales in this vicinity. Ahab needs the season or date to make the observation useful. |
+| 1. Read a log | A small tick in open water near Plate Ground. Beside it Ahab pencils *Sp. Wh.* | A crew reported whales in this vicinity. The open log already supplies the season and place. |
 | 2. Work out a course | Two faint, roughly parallel strokes suggest a possible whale passage. A short, firmer pencil course comes in from the side and crosses the passage. Hold on the resulting shape. | Ahab is using the report to guess where the whales might pass and where to wait for them. |
-| 3. Reconsider the crossing | Rub out the end of the approach, leaving a pale trace of the first turning. Leave the sighting tick intact. Draw the approach again so it crosses nearer the beginning of the supposed passage. Write *earlier* alongside it. | His judgment about the timing and place of the encounter has changed. The original observation still stands. |
+| 3. Reconsider the crossing | Rub out the end of the approach, leaving a pale trace of the first turning. Leave the sighting tick intact. Draw the approach again so it crosses nearer the beginning of the supposed passage. Hold on the two turnings. | His judgment about the timing and place of the encounter has changed. The original observation still stands. |
 | 4. Return to it | After a second pause, go over the same revised crossing once more. Darken a short stretch with increased pressure. | The calculation already had an answer. Ahab still goes back to it. |
 
-*Seen*, *when?*, and *earlier* are invented pencil fragments. The anonymous Plate Ground observation and approach are illustrative. Give the tick no date, exact fix, ship name, or identification as the White Whale. Keep the broad placement established in the [textual itinerary](pequod-itinerary-17-stages.md).
+*Sp. Wh.* is editorial shorthand for sperm whales. The anonymous Plate Ground observation and approach are illustrative. Give the tick no date, exact fix, ship name, or identification as the White Whale. Keep the broad placement established in the [textual itinerary](pequod-itinerary-17-stages.md).
 
 ## Equatorial Pacific · stages 16–17
 
 As the camera approaches the equatorial grounds, reveal **Season-on-the-Line** once, in faint graphite. At stage 17 retrace the same letterforms in place, deepening the downstrokes. Leave a few faint abandoned approaches around the lettering. Keep the grounds broad and give the pencil no point that could be read as the wreck site or an exact encounter.
 
-Chapter 44 says that Moby Dick had been seen in those waters for several consecutive years in the same season. Ahab takes that recurrence as almost a certainty. The repeated lettering should feel like the same hand returning to a conclusion it made earlier. [Chapter 44](https://www.gutenberg.org/files/2701/2701-h/2701-h.htm#link2HCH0044)
+Chapter 44 says that Moby Dick had been seen in those waters for several consecutive years in the same season. The ship sails at the beginning of one such season, too far away to reach the grounds in time. Ahab plans to be there the following season. Give that timing in the caption and gloss the Line as the equator in the reading. The repeated lettering should feel like the same hand returning to a conclusion it made earlier. [Chapter 44](https://www.gutenberg.org/files/2701/2701-h/2701-h.htm#link2HCH0044)
 
 ## Drawing, scroll, and review
 

@@ -46,7 +46,7 @@ const titles = {
   10: 'Sunda Strait · Java Head',
   11: 'Java Sea · Ahab plans a northward passage',
   12: 'Philippine waters · inferred passage',
-  17: 'Equatorial Pacific',
+  17: 'Equatorial Pacific · the following season',
 };
 const holdEnd = .394;
 export const atlasProgressFor = number => stops[number - 1][0];

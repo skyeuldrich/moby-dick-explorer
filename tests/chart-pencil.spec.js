@@ -28,7 +28,7 @@ for (const width of [1440, 390]) {
     const arrival = atlasProgressFor(5);
     await seek(page, arrival + .012);
     const first = await chartState(page, '#report');
-    for (const name of ['sighting', 'seen', 'when', 'passage', 'approach', 'first']) {
+    for (const name of ['sighting', 'species', 'passage', 'approach', 'first']) {
       drawn(first.marks[name]);
     }
     expect(first.marks.revised.opacity).toBe(0);
@@ -43,7 +43,6 @@ for (const width of [1440, 390]) {
     await seek(page, arrival + .0173);
     const revised = await chartState(page, '#report');
     drawn(revised.marks.revised);
-    drawn(revised.marks.earlier);
     expect(revised.marks.pressure.opacity).toBe(0);
 
     await seek(page, arrival + .0189);
@@ -53,6 +52,7 @@ for (const width of [1440, 390]) {
       expect(state.camera).toBe(first.camera);
       expect(state.route).toBe(first.route);
       expect(state.marks.sighting).toEqual(first.marks.sighting);
+      expect(state.marks.species).toEqual(first.marks.species);
     }
     await seek(page, arrival + .0139);
     expect(await chartState(page, '#report')).toEqual(erased);
@@ -86,7 +86,8 @@ test('reduced motion holds legible graphite and the reading describes the calcul
   expect(marks.first.opacity).toBe(0);
   await page.goto('/#atlas-17');
   drawn((await chartState(page, '#equator-notes')).marks['season-retraced']);
-  await expect(page.locator('#literary')).toContainText(/reported sighting survives/i);
-  await expect(page.locator('#literary')).toContainText(/redraws the crossing/i);
-  await expect(page.locator('#literary')).toContainText(/Season-on-the-Line/);
+  await expect(page.locator('#literary')).toContainText(/tick marked “Sp. Wh.”/);
+  await expect(page.locator('#literary')).toContainText(/“The Line” is the equator/);
+  await expect(page.locator('.ground-caption')).toHaveText('Equatorial Pacific · the following season');
+  await expect(page.locator('#literary')).toContainText(/a year to hunt elsewhere before the next Season-on-the-Line/);
 });

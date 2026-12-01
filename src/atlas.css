@@ -15,7 +15,6 @@
 .chart-graphite [data-mark="passage"] { stroke-width: .38; stroke-opacity: .58; }
 .chart-graphite [data-mark="first-trace"] { stroke-width: .55; stroke-opacity: .29; }
 .chart-graphite [data-mark="pressure"] { stroke-width: .69; stroke-opacity: .9; }
-.chart-graphite [data-mark="when"] { stroke-opacity: .84; }
 .chart-graphite [data-mark="abandoned"] { stroke-width: .38; stroke-opacity: .29; }
 .chart-graphite [data-mark="season"] { stroke-opacity: .63; }
 .chart-graphite [data-mark="season-retraced"] { stroke-width: .60; stroke-opacity: .83; }
