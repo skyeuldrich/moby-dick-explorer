@@ -1,6 +1,6 @@
 # Moby-Dick Explorer — current status
 
-**Updated December 1, 2026 (Eastern).** This is the first file to read when resuming work. The prior v0.x briefs and dated “next push” documents record earlier work.
+**Updated December 2, 2026 (Eastern).** This is the first file to read when resuming work. The prior v0.x briefs and dated “next push” documents record earlier work.
 
 ## What exists on `main`
 
@@ -8,11 +8,11 @@
 - Unified candlelit desk artwork for desktop/phone, with an authentic **1887** whalemen's agreement inspector, an **1842–44** *Indian Chief* logbook inspector, and Thomas Beale's **1839** sperm-whale plate in the desk inspector. The redundant cream-colored anatomy interlude was removed. [PR #22](https://github.com/skyeuldrich/moby-dick-explorer/pull/22).
 - A candle-linked inspection of the historical Roake & Varty whale-utility print. The available 800 × 697 image is **not** a verified high-resolution or CC0 scan; its credited noncommercial use and limits are documented. A full whale-to-candle animation **has not been built**. [PR #24](https://github.com/skyeuldrich/moby-dick-explorer/pull/24).
 - Barber's 1839 Nantucket harbor image, gulls, improved engraved wave continuity, and candlelight reframed around the wick. [PR #29](https://github.com/skyeuldrich/moby-dick-explorer/pull/29).
-- One red line traces all 17 stages on Maury’s 1851 *Whale Chart*, joined at 30° west. At Plate Ground, scrolling revises and rewinds Ahab’s pencil marks. The harbor pairs Ishmael’s first quotation with the sourced 1774 fleet statistic. [PR #34](https://github.com/skyeuldrich/moby-dick-explorer/pull/34) · [Chart provenance](asset-sources.md#three-ocean-pequod-atlas).
-- Ahab preserves the reported sighting near Plate Ground and revises his own approach. Near the equator, he retraces “Season-on-the-Line.” The Chapter 44 reading explains why he must wait for the following season. [PR #38](https://github.com/skyeuldrich/moby-dick-explorer/pull/38) · [Issue #36](https://github.com/skyeuldrich/moby-dick-explorer/issues/36).
+- One red line traces all 17 stages on Maury’s 1851 *Whale Chart*, joined at 30° west. The harbor pairs Ishmael’s first quotation with the sourced 1774 fleet statistic. [PR #34](https://github.com/skyeuldrich/moby-dick-explorer/pull/34) · [Chart provenance](asset-sources.md#three-ocean-pequod-atlas).
+- Ahab’s pencil overlay was removed at the founder’s request. The earlier treatment is archived in [PR #38](https://github.com/skyeuldrich/moby-dick-explorer/pull/38). [Removal in PR #39](https://github.com/skyeuldrich/moby-dick-explorer/pull/39).
 - Three separate Ahab passages (Chapters 41, 37, 132) emerging with increasing depth and vanishing into a pure-black interval before the whale-and-squid reveal. Three biological deep-sea creatures and the painterly encounter remain. [PR #23](https://github.com/skyeuldrich/moby-dick-explorer/pull/23).
 
-The preceding work is **merged**. The voyage tests cover all 17 stage links, the Atlantic turn, reversible pencil marks, keyboard scrolling and reduced motion. [Deployment workflow](https://github.com/skyeuldrich/moby-dick-explorer/actions/workflows/pages.yml).
+The preceding work is **merged**. The voyage tests cover all 17 stage links, the reversible Atlantic turn, keyboard scrolling and reduced motion. [Deployment workflow](https://github.com/skyeuldrich/moby-dick-explorer/actions/workflows/pages.yml).
 
 ## Active work / review gates
 
