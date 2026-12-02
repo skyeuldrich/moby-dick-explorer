@@ -1,4 +1,3 @@
-import { chartGraphite, initGraphite } from './chart-graphite.js';
 import { stages } from './atlas-itinerary.js';
 
 // Chart units are thousandths of the original sheet width. The two inner
@@ -48,12 +47,10 @@ const titles = {
   12: 'Philippine waters · inferred passage',
   17: 'Equatorial Pacific · the following season',
 };
-const holdEnd = .394;
 export const atlasProgressFor = number => stops[number - 1][0];
 export const atlasCharts = `<svg class="maury-map" role="img" aria-label="The reconstructed Pequod voyage on Maury’s 1851 Whale Chart">
   <defs><linearGradient id="route-ink" gradientUnits="userSpaceOnUse" x1="550" x2="630"><stop stop-color="#aa2a20"/><stop offset="1" stop-color="#aa2a20" stop-opacity="0"/></linearGradient></defs>
   ${sheet(-tileWidth)}${sheet(0)}
-  ${chartGraphite}
   <path id="route" d="${stops.map(stop => stop[1]).join(' ')}"/>
 </svg><p class="ground-caption"></p>`;
 const unit = n => Math.max(0, Math.min(1,n));
@@ -72,18 +69,12 @@ export function initAtlas(stage) {
   });
   const total = lengths.at(-1);
   route.style.strokeDasharray = total;
-  const drawPlate = initGraphite(svg.querySelector('#report'));
-  const drawEquator = initGraphite(svg.querySelector('#equator-notes'));
-  const plateArrival = atlasProgressFor(5);
-  const equatorApproach = atlasProgressFor(16);
-  const equatorArrival = atlasProgressFor(17);
   return (progress, w, h, reduced) => {
     let next = stops.findIndex(stop => stop[0] > progress);
     if (next < 0) next = stops.length-1;
     const prev = Math.max(0,next-1);
     const [arrival,,frame,number] = stops[prev];
-    const start = number === 5 ? holdEnd : arrival;
-    const t = ease(unit((progress-start)/(stops[next][0]-start || 1)));
+    const t = ease(unit((progress-arrival)/(stops[next][0]-arrival || 1)));
     const fraction = reduced ? Math.round(t) : t;
     const distance = mix(lengths[prev],lengths[next],fraction);
     route.style.strokeDashoffset = (total-distance).toFixed(3);
@@ -99,9 +90,5 @@ export function initAtlas(stage) {
     const title = titles[active] ?? stages[active-1].title;
     if (caption.textContent !== title) caption.textContent = title;
     caption.style.opacity = reduced || prev === next ? 1 : Math.max(1-unit(t/.32),unit((t-.70)/.30));
-    const platePhase = (progress - plateArrival) / (holdEnd - plateArrival);
-    const equatorPhase = (progress - equatorApproach) / (equatorArrival - equatorApproach);
-    drawPlate(reduced ? Number(active >= 5) : platePhase);
-    drawEquator(reduced ? (active >= 17 ? 1 : active === 16 ? .61 : 0) : equatorPhase);
   };
 }
