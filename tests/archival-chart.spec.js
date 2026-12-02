@@ -25,7 +25,7 @@ test('the joined chart uses the documented 1851 Maury scan and links its source'
   await expect(page.locator('#notes a').filter({hasText: /original chart/})).toHaveAttribute('href', record);
   await expect(page.locator('#notes a[href*="npgallery.nps.gov"]')).toHaveCount(1);
   await expect(page.locator('#notes')).toContainText(/150.*250/);
-  await expect(page.locator('#notes')).toContainText(/editorial dramatization/i);
+  await expect(page.locator(".maury-map > path")).toHaveCount(1);
 });
 
 for (const viewport of [{ width: 390, height: 844 }, { width: 1440, height: 900 }]) {
