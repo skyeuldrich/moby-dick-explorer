@@ -74,7 +74,8 @@ try {
       }
       if (label === "plate") {
         await expect(page.locator(".stage")).toHaveAttribute("data-atlas-stage", "5");
-        await expect(page.locator('#report [data-mark="revised"]')).toHaveCSS('opacity', '1');
+        await expect(page.locator('.maury-map > #route')).toBeVisible();
+        await expect(page.locator('.maury-java-detail')).toHaveAttribute('href', /(?:maury-1851-java-borneo\.webp$|^data:image\/webp;base64,)/);
       }
       if (label === "encounter") {
         await expect(page.locator(".encounter-image")).toBeVisible();

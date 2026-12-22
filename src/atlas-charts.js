@@ -6,16 +6,17 @@ import { stages } from './atlas-itinerary.js';
 const tileWidth = 922;
 const archiveURL = (import.meta.env?.BASE_URL ?? '/') + 'assets/archive/';
 const chartURL = archiveURL + 'maury-1851-whale-chart.webp';
-// Native IIIF crop at (8050, 2300), registered to the same source pixels.
-const cropURL = archiveURL + 'maury-1851-new-england.webp';
+// Native IIIF regions share the base sheet's pixel registration.
 const scanUnits = pixels => pixels * 1000 / 10536;
-const openingDetail = `<image class="maury-opening-detail" href="${cropURL}"
-    x="${scanUnits(8050)}" y="${scanUnits(2300)}"
-    width="${scanUnits(1750)}" height="${scanUnits(1400)}"/>`;
+const detail = (file, x, y, width, height, className) => `<image class="${className}" href="${archiveURL}${file}"
+    x="${scanUnits(x)}" y="${scanUnits(y)}"
+    width="${scanUnits(width)}" height="${scanUnits(height)}"/>`;
+const openingDetail = detail('maury-1851-new-england.webp', 8050, 2300, 1750, 1400, 'maury-opening-detail');
+const javaDetail = detail('maury-1851-java-borneo.webp', 3000, 2750, 2550, 2350, 'maury-java-detail');
 const sheet = x => `<svg x="${x}" y="54" width="${tileWidth + .04}" height="596" viewBox="0 54 ${tileWidth + .04} 596" overflow="hidden">
   <g transform="matrix(1 -.0047 .0046 1 -43.8 .20)">
     <image href="${chartURL}" width="1000" height="709.13"/>
-    ${x < 0 ? openingDetail : ''}
+    ${x < 0 ? openingDetail : javaDetail}
   </g>
 </svg>`;
 
@@ -31,10 +32,10 @@ const stops = [
   [.432, 'C 87 462 94 512 124 513 Q 134 514 145 511', [108,496,120,115], 7],
   [.45, 'C 169 507 185 540 206 545', [182,526,104,94], 8],
   [.469, 'C 228 549 248 498 270 482', [245,500,112,106], 9],
-  [.49, 'C 294 462 326 440 340 429 Q 343 426.7 345.3 425.6', [341,425,34,34], 10],
-  [.504, 'C 348.6 424.5 346.8 421.8 350 421 Q 353 420 354 417', [350,422,42,42], 11],
-  [.52, 'Q 357 413 356 407 C 353 397 361 390 367 385 Q 375 379 379 370', [369,385,69,80], 12],
-  [.534, 'C 381 364 380 358 385 356 Q 390 355 395 351', [388,355,52,55], 13],
+  [.49, 'C 294 462 326 440 340 429 Q 343 426.7 345.3 425.6', [341,425,47,100], 10],
+  [.504, 'C 348.6 424.5 346.8 421.8 350 421 Q 353 420 354 417', [350,422,47,100], 11],
+  [.52, 'Q 357 413 356 407 C 353 397 361 390 367 385 Q 375 379 379 370', [369,385,69,100], 12],
+  [.534, 'C 381 364 380 358 385 356 Q 390 355 395 351', [388,355,58,100], 13],
   [.55, 'C 415 349 424 312 451 312', [429,326,91,81], 14],
   [.57, 'C 481 314 482 349 513 371', [487,347,110,110], 15],
   [.584, 'C 529 382 539 397 564 403', [538,389,96,84], 16],
