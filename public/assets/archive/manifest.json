@@ -337,6 +337,35 @@
       "use": "Pacific folio, stages 15–17. Pacific-centered thematic Mercator sheet with the equator drawn across the basin. Its colored whale-distribution areas are historical data, independent of the novel."
     },
     {
+      "id": "maury-1851-java-borneo",
+      "file": "maury-1851-java-borneo.webp",
+      "title": "Whale chart (preliminary sketch)",
+      "creator": "M. F. Maury, U.S. Navy, National Observatory",
+      "publicationYear": 1851,
+      "sourceInstitution": "Boston Public Library, Norman B. Leventhal Map & Education Center",
+      "canonicalUrl": "https://collections.leventhalmap.org/search/commonwealth:x633f952x",
+      "sourceFileUrl": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:x633f9536/3000,2750,2550,2350/full/0/default.jpg",
+      "rights": "No known copyright restrictions. No known restrictions on use.",
+      "rightsEvidenceUrl": "https://ark.digitalcommonwealth.org/ark:/50959/x633f952x/manifest",
+      "nativeDimensions": [
+        10536,
+        7472
+      ],
+      "sourceDimensions": [
+        2550,
+        2350
+      ],
+      "dimensions": [
+        2550,
+        2350
+      ],
+      "sourceSha256": "ae46414275d0ff3230f4fef2d644120725f750889ffa2fd836483e94e3afd498",
+      "sha256": "6ca848f14c6ec7abd7dcd72d06d56237970c83f2dfcc033e95b9d11e45822899",
+      "bytes": 419646,
+      "processing": "Native IIIF crop encoded as WebP at quality 91 with a feathered alpha perimeter.",
+      "use": "Native detail from Java through the Philippines on the continuous atlas."
+    },
+    {
       "id": "maury-1851-new-england",
       "file": "maury-1851-new-england.webp",
       "title": "Whale chart (preliminary sketch)",
