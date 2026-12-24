@@ -366,6 +366,122 @@
       "use": "Native detail from Java through the Philippines on the continuous atlas."
     },
     {
+      "id": "maury-1851-western-atlantic",
+      "file": "maury-1851-western-atlantic.webp",
+      "title": "Whale chart (preliminary sketch)",
+      "creator": "M. F. Maury, U.S. Navy, National Observatory",
+      "publicationYear": 1851,
+      "sourceInstitution": "Boston Public Library, Norman B. Leventhal Map & Education Center",
+      "canonicalUrl": "https://collections.leventhalmap.org/search/commonwealth:x633f952x",
+      "sourceFileUrl": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:x633f9536/full/full/0/default.jpg",
+      "rights": "No known copyright restrictions. No known restrictions on use.",
+      "rightsEvidenceUrl": "https://ark.digitalcommonwealth.org/ark:/50959/x633f952x/manifest",
+      "nativeDimensions": [
+        10536,
+        7472
+      ],
+      "sourceDimensions": [
+        10536,
+        7472
+      ],
+      "dimensions": [
+        1850,
+        3400
+      ],
+      "sourceSha256": "ae4486d03ec8bdd2b2199a1558fb93ac0eec4795198f95d855774989bde53c7e",
+      "sha256": "caa52c24a4f89b0d623966359ff2b5f48b51a451d568b6cfabee0f10cd7fc7a2",
+      "bytes": 344758,
+      "processing": "Native crop at (8400, 2550), WebP quality 88 with feathered edges.",
+      "use": "Chart detail for the western atlantic."
+    },
+    {
+      "id": "maury-1851-eastern-atlantic",
+      "file": "maury-1851-eastern-atlantic.webp",
+      "title": "Whale chart (preliminary sketch)",
+      "creator": "M. F. Maury, U.S. Navy, National Observatory",
+      "publicationYear": 1851,
+      "sourceInstitution": "Boston Public Library, Norman B. Leventhal Map & Education Center",
+      "canonicalUrl": "https://collections.leventhalmap.org/search/commonwealth:x633f952x",
+      "sourceFileUrl": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:x633f9536/full/full/0/default.jpg",
+      "rights": "No known copyright restrictions. No known restrictions on use.",
+      "rightsEvidenceUrl": "https://ark.digitalcommonwealth.org/ark:/50959/x633f952x/manifest",
+      "nativeDimensions": [
+        10536,
+        7472
+      ],
+      "sourceDimensions": [
+        10536,
+        7472
+      ],
+      "dimensions": [
+        1450,
+        3200
+      ],
+      "sourceSha256": "ae4486d03ec8bdd2b2199a1558fb93ac0eec4795198f95d855774989bde53c7e",
+      "sha256": "37864b1c551e1a446df91a338185b4c47daefb9aedaed315a891f014aba014fb",
+      "bytes": 246528,
+      "processing": "Native crop at (360, 2450), WebP quality 88 with feathered edges.",
+      "use": "Chart detail for the eastern atlantic."
+    },
+    {
+      "id": "maury-1851-indian-ocean",
+      "file": "maury-1851-indian-ocean.webp",
+      "title": "Whale chart (preliminary sketch)",
+      "creator": "M. F. Maury, U.S. Navy, National Observatory",
+      "publicationYear": 1851,
+      "sourceInstitution": "Boston Public Library, Norman B. Leventhal Map & Education Center",
+      "canonicalUrl": "https://collections.leventhalmap.org/search/commonwealth:x633f952x",
+      "sourceFileUrl": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:x633f9536/full/full/0/default.jpg",
+      "rights": "No known copyright restrictions. No known restrictions on use.",
+      "rightsEvidenceUrl": "https://ark.digitalcommonwealth.org/ark:/50959/x633f952x/manifest",
+      "nativeDimensions": [
+        10536,
+        7472
+      ],
+      "sourceDimensions": [
+        10536,
+        7472
+      ],
+      "dimensions": [
+        2500,
+        2150
+      ],
+      "sourceSha256": "ae4486d03ec8bdd2b2199a1558fb93ac0eec4795198f95d855774989bde53c7e",
+      "sha256": "c39e8c501fd034e7f63855235790ca7a473ba6648d62b553d18169077f6f595d",
+      "bytes": 276590,
+      "processing": "Native crop at (1060, 4250), WebP quality 88 with feathered edges.",
+      "use": "Chart detail for the indian ocean."
+    },
+    {
+      "id": "maury-1851-pacific",
+      "file": "maury-1851-pacific.webp",
+      "title": "Whale chart (preliminary sketch)",
+      "creator": "M. F. Maury, U.S. Navy, National Observatory",
+      "publicationYear": 1851,
+      "sourceInstitution": "Boston Public Library, Norman B. Leventhal Map & Education Center",
+      "canonicalUrl": "https://collections.leventhalmap.org/search/commonwealth:x633f952x",
+      "sourceFileUrl": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:x633f9536/full/full/0/default.jpg",
+      "rights": "No known copyright restrictions. No known restrictions on use.",
+      "rightsEvidenceUrl": "https://ark.digitalcommonwealth.org/ark:/50959/x633f952x/manifest",
+      "nativeDimensions": [
+        10536,
+        7472
+      ],
+      "sourceDimensions": [
+        10536,
+        7472
+      ],
+      "dimensions": [
+        3110,
+        2650
+      ],
+      "sourceSha256": "ae4486d03ec8bdd2b2199a1558fb93ac0eec4795198f95d855774989bde53c7e",
+      "sha256": "2490d23c4e78878d7e3235ce1f951bb1697bd996d66878eba144353bf52494b2",
+      "bytes": 571012,
+      "processing": "Native crop at (4660, 2400), WebP quality 88 with feathered edges.",
+      "use": "Chart detail for the pacific."
+    },
+    {
       "id": "maury-1851-new-england",
       "file": "maury-1851-new-england.webp",
       "title": "Whale chart (preliminary sketch)",

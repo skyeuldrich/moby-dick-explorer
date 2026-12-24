@@ -11,7 +11,11 @@ test('the joined chart uses the documented 1851 Maury scan and links its source'
   expect(rasters.map(url => url.split('/').at(-1))).toEqual([
     'maury-1851-whale-chart.webp',
     'maury-1851-new-england.webp',
+    'maury-1851-western-atlantic.webp',
+    'maury-1851-eastern-atlantic.webp',
+    'maury-1851-indian-ocean.webp',
     'maury-1851-java-borneo.webp',
+    'maury-1851-pacific.webp',
   ]);
   const manifest = JSON.parse(readFileSync('public/assets/archive/manifest.json'));
   const record = 'https://collections.leventhalmap.org/search/commonwealth:x633f952x';

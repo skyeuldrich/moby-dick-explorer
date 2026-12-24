@@ -11,20 +11,28 @@ const scanUnits = pixels => pixels * 1000 / 10536;
 const detail = (file, x, y, width, height, className) => `<image class="${className}" href="${archiveURL}${file}"
     x="${scanUnits(x)}" y="${scanUnits(y)}"
     width="${scanUnits(width)}" height="${scanUnits(height)}"/>`;
-const openingDetail = detail('maury-1851-new-england.webp', 8050, 2300, 1750, 1400, 'maury-opening-detail');
-const javaDetail = detail('maury-1851-java-borneo.webp', 3000, 2750, 2550, 2350, 'maury-java-detail');
+const westDetails = [
+  detail('maury-1851-new-england.webp', 8050, 2300, 1750, 1400, 'maury-opening-detail'),
+  detail('maury-1851-western-atlantic.webp', 8400, 2550, 1850, 3400, 'maury-western-atlantic'),
+].join('');
+const eastDetails = [
+  detail('maury-1851-eastern-atlantic.webp', 360, 2450, 1450, 3200, 'maury-eastern-atlantic'),
+  detail('maury-1851-indian-ocean.webp', 1060, 4250, 2500, 2150, 'maury-indian-ocean'),
+  detail('maury-1851-java-borneo.webp', 3000, 2750, 2550, 2350, 'maury-java-detail'),
+  detail('maury-1851-pacific.webp', 4660, 2400, 3110, 2650, 'maury-pacific'),
+].join('');
 const sheet = x => `<svg x="${x}" y="54" width="${tileWidth + .04}" height="596" viewBox="0 54 ${tileWidth + .04} 596" overflow="hidden">
   <g transform="matrix(1 -.0047 .0046 1 -43.8 .20)">
     <image href="${chartURL}" width="1000" height="709.13"/>
-    ${x < 0 ? openingDetail : javaDetail}
+    ${x < 0 ? westDetails : eastDetails}
   </g>
 </svg>`;
 
 // Each incoming curve extends the preceding stroke. Camera frames describe
 // the area of paper to retain (center, minimum width and minimum height).
 const stops = [
-  [.30, 'M -105 294', [-104,295,42,51], 1],
-  [.317, 'C -104 297 -102 306 -93 314', [-96,307,70,74], 2],
+  [.30, 'M -105 294', [-104,295,52,87], 1],
+  [.317, 'C -104 297 -102 306 -93 314', [-96,307,70,92], 2],
   [.338, 'C -70 333 -32 300 3 306', [-24,311,104,87], 3],
   [.355, 'C 18 312 23 346 14 370', [0,389,136,180], 4],
   [.375, 'C 15 410 -21 463 -49 502', [-7,440,146,185], 5],
@@ -36,9 +44,9 @@ const stops = [
   [.504, 'C 348.6 424.5 346.8 421.8 350 421 Q 353 420 354 417', [350,422,47,100], 11],
   [.52, 'Q 357 413 356 407 C 353 397 361 390 367 385 Q 375 379 379 370', [369,385,69,100], 12],
   [.534, 'C 381 364 380 358 385 356 Q 390 355 395 351', [388,355,58,100], 13],
-  [.55, 'C 415 349 424 312 451 312', [429,326,91,81], 14],
+  [.55, 'C 415 349 424 312 451 312', [429,326,91,92], 14],
   [.57, 'C 481 314 482 349 513 371', [487,347,110,110], 15],
-  [.584, 'C 529 382 539 397 564 403', [538,389,96,84], 16],
+  [.584, 'C 529 382 539 397 564 403', [538,389,96,92], 16],
   [.60, 'C 583 409 604 411 632 408', [587,406,145,100], 17],
 ];
 const titles = {
