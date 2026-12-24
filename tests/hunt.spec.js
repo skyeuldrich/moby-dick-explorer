@@ -64,16 +64,26 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
 test('reduced motion retains one still print and keyboard access to the harbor', async ({ page }) => {
   await page.emulateMedia({reducedMotion: 'reduce'});
   await page.goto('/#hunt');
-  await page.keyboard.press('PageDown');
-  await expect(page.locator('.stage')).toHaveAttribute('data-scene', 'hunt');
-  await seek(page, .19);
+  // A page scroll can pass through several scenes before it comes to rest.
+  async function pageTo(key, scene) {
+    await page.evaluate(() => {
+      window.pageSettled = new Promise(resolve =>
+        document.addEventListener('scrollend', () => resolve(), { once: true }));
+    });
+    await page.keyboard.press(key);
+    await page.evaluate(() => window.pageSettled);
+    await expect(page.locator('.stage')).toHaveAttribute('data-scene', scene);
+  }
+  await pageTo('PageDown', 'hunt');
   const first = await page.locator('.hunt-plate').boundingBox();
+  // Start the round trip one keyboard page before the harbor quotation.
+  await seek(page, .199);
+  const start = await page.evaluate(() => scrollY);
+  await pageTo('PageDown', 'harbor');
+  await pageTo('PageUp', 'hunt');
+  expect(await page.evaluate(() => scrollY)).toBeCloseTo(start, 0);
   await seek(page, .207);
   expect(await page.locator('.hunt-plate').boundingBox()).toEqual(first);
   await expect(page.locator('.wick-light')).toHaveCSS('opacity', '0');
   await expect(page.locator('.harbor-scene')).toHaveCSS('mask-image', 'none');
-  await page.keyboard.press('PageDown');
-  await expect(page.locator('.stage')).toHaveAttribute('data-scene', 'harbor');
-  await page.keyboard.press('PageUp');
-  await expect(page.locator('.stage')).toHaveAttribute('data-scene', 'hunt');
 });
