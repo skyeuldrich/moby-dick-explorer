@@ -63,7 +63,8 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
 
 test('reduced motion retains one still print and keyboard access to the harbor', async ({ page }) => {
   await page.emulateMedia({reducedMotion: 'reduce'});
-  await page.goto('/#hunt');
+  await page.goto('/');
+  await seek(page, .17);
   // A page scroll can pass through several scenes before it comes to rest.
   async function pageTo(key, scene) {
     await page.evaluate(() => {
