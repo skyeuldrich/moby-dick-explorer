@@ -1,0 +1,53 @@
+.hunt-scene, .wick-light {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 6;
+  overflow: hidden;
+}
+.hunt-scene {
+  background: radial-gradient(ellipse, #fff5df, #e8dbc3);
+}
+.hunt-plate {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2640px;
+  height: 1530px;
+  max-width: none;
+  transform-origin: 0 0;
+  mask-image: linear-gradient(transparent, black 8%, black 93%, transparent);
+}
+.wick-light {
+  width: 80vmax;
+  height: 80vmax;
+  margin: -40vmax;
+  background: radial-gradient(circle closest-side, #fff9e6 5%, #ffe6b5 30%, #ffcf8977 62%, transparent);
+}
+.stage[data-scene="hunt"] .bottom-bar {
+  color: #332c22;
+  text-shadow: 0 0 3px #fff5df, 0 0 6px #fff5df;
+}
+.plate-credit { display:none; }
+@media (max-aspect-ratio: 4/5) {
+  .plate-credit {
+    display:block;
+    position:absolute;
+    top:20px;
+    left:0;
+    right:0;
+    text-align:center;
+    font:500 10px/2 "DM Sans", sans-serif;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:#594937;
+  }
+  .plate-credit cite {
+    display:block;
+    font:italic clamp(24px,6vw,35px)/1.5 "Cormorant Garamond",serif;
+    text-transform:none;
+    letter-spacing:0;
+    color:#342a1f;
+  }
+}

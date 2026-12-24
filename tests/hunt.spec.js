@@ -1,0 +1,79 @@
+import { test, expect } from '@playwright/test';
+import { fromScroll, toScroll } from '../src/voyage-scroll.js';
+import { seek } from './helpers/seek.js';
+
+test('extra distance for the hunt preserves reversible scene and atlas anchors', () => {
+  const points = [0, .1, .182, .186, .197, .211, .235, .30, .45, .60, .72, .95, 1];
+  const offsets = points.map(toScroll);
+  expect(offsets[0]).toBe(0);
+  expect(offsets.at(-1)).toBeCloseTo(1, 10);
+  for (const [i, offset] of offsets.entries()) {
+    if (i) expect(offset).toBeGreaterThan(offsets[i - 1]);
+    expect(fromScroll(offset)).toBeCloseTo(points[i], 10);
+  }
+});
+
+for (const [width, height] of [[1440, 900], [390, 844]]) {
+  test.describe(`Beale at ${width}px`, () => {
+    test.use({ viewport: { width, height }, hasTouch: width === 390 });
+    test('the boat and jaw stay in frame, the hunt opens and rewinds', async ({page}) => {
+      await page.goto('/#hunt');
+      const plate = page.locator('.hunt-plate');
+      const hunt = page.locator('.hunt-scene');
+      await plate.evaluate(img => img.decode());
+      await expect(plate).toHaveJSProperty('naturalWidth', 2640);
+      await expect(plate).toHaveAttribute('alt', /sperm whale/);
+      await expect(page.locator('#notes')).toContainText('Boats Attacking Whales');
+      await seek(page, .186);
+      await expect(page.locator('.desk-objects')).toHaveJSProperty('inert', true);
+      await expect(page.locator('.wick-light')).not.toHaveCSS('opacity', '0');
+      const samples = [];
+      for (const p of [.191, .196, .203]) {
+        await seek(page, p);
+        await expect(hunt).toHaveCSS('opacity', '1');
+        const box = await plate.boundingBox();
+        const scale = box.width / 2640;
+        expect(scale).toBeLessThanOrEqual(1);
+        expect(box.x + 1290 * scale).toBeGreaterThan(0);
+        expect(box.x + 1850 * scale).toBeLessThan(width);
+        expect(box.y + 930 * scale).toBeGreaterThan(0);
+        expect(box.y + 1370 * scale).toBeLessThan(height);
+        if (samples.length) expect(box.width).toBeLessThan(samples.at(-1).box.width);
+        samples.push({ p, box });
+      }
+      expect(samples.at(-1).box.width).toBeCloseTo(width, 0);
+      if (width === 390) {
+        await expect(page.locator('.plate-credit')).toHaveCSS('opacity', '1');
+        await expect(page.locator('.plate-credit')).toBeInViewport();
+      }
+      await seek(page, .22);
+      await expect(hunt).toHaveCSS('opacity', '0');
+      await expect(page.locator('.harbor-scene')).toHaveCSS('mask-image', 'none');
+      await expect(page.locator('.harbor-livelihood')).toHaveCSS('opacity', '1');
+      for (const {p, box} of samples.reverse()) {
+        await seek(page, p);
+        expect(await plate.boundingBox()).toEqual(box);
+      }
+      await seek(page, .17);
+      await expect(page.locator('.desk-objects')).toHaveJSProperty('inert', false);
+      await expect(hunt).toHaveCSS('opacity', '0');
+    });
+  });
+}
+
+test('reduced motion retains one still print and keyboard access to the harbor', async ({ page }) => {
+  await page.emulateMedia({reducedMotion: 'reduce'});
+  await page.goto('/#hunt');
+  await page.keyboard.press('PageDown');
+  await expect(page.locator('.stage')).toHaveAttribute('data-scene', 'hunt');
+  await seek(page, .19);
+  const first = await page.locator('.hunt-plate').boundingBox();
+  await seek(page, .207);
+  expect(await page.locator('.hunt-plate').boundingBox()).toEqual(first);
+  await expect(page.locator('.wick-light')).toHaveCSS('opacity', '0');
+  await expect(page.locator('.harbor-scene')).toHaveCSS('mask-image', 'none');
+  await page.keyboard.press('PageDown');
+  await expect(page.locator('.stage')).toHaveAttribute('data-scene', 'harbor');
+  await page.keyboard.press('PageUp');
+  await expect(page.locator('.stage')).toHaveAttribute('data-scene', 'hunt');
+});

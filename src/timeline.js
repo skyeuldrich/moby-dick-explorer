@@ -1,3 +1,4 @@
+import { initHunt } from "./hunt.js";
 import { initSpeciesLife } from "./abyss.js";
 import { voices } from './descent.js';
 import { atlasProgressFor, initAtlas } from './atlas-charts.js';
@@ -80,6 +81,7 @@ export function initVoyage() {
     measurePending = true,
     instant = true;
   let previousScene = "";
+  const renderHunt = initHunt(stage);
   const renderAtlas = initAtlas(stage);
   function render(p) {
     const phone = geometry.width <= 700;
@@ -87,7 +89,7 @@ export function initVoyage() {
     const exposure = smooth(ramp(p, .019, .093));
     // The completed chart sinks continuously into ocean darkness.
     const chartOpacity = fade(p, 0.26, 0.267, 0.605, 0.72);
-    opacity("candle-scene", 1 - smooth(ramp(p, 0.185, 0.204)));
+    opacity("candle-scene", 1 - smooth(ramp(p, 0.188, 0.190)));
     opacity("abyss-life", 1 - smooth(ramp(p, 0.025, 0.065)));
     updateSpecies(p, reduced.matches);
     opacity("desk-tableau", smooth(ramp(p, .012, .066)));
@@ -123,12 +125,13 @@ export function initVoyage() {
       "bottom-glow",
       `translate3d(${projectedX.toFixed(2)}px,${projectedY.toFixed(2)}px,0)`,
     );
-    opacity("desk-objects", fade(p, .085, .105, .182, .198));
-    enable(nodes["desk-objects"], p >= .10 && p <= .189);
+    opacity("desk-objects", fade(p, .085, .105, .181, .184));
+    enable(nodes["desk-objects"], p >= .10 && p <= .182);
+    renderHunt(p, geometry, projectedX, projectedY, reduced.matches);
     const swell = smooth(ramp(p, .268, .30));
     const still = reduced.matches;
-    opacity("harbor-scene", fade(p, .199, .217, still ? .268 : .300, still ? .3 : .301));
-    opacity("harbor-livelihood", fade(p, .202, .215, .232, .239));
+    opacity("harbor-scene", fade(p, still ? .205 : .204, still ? .211 : .205, still ? .268 : .300, still ? .3 : .301));
+    opacity("harbor-livelihood", fade(p, .210, .218, .232, .239));
     opacity("harbor-invitation", fade(p, .239, .244, .258, .266));
     transform("harbor-page", still ? "none" : `translateY(${(-136 * swell).toFixed(3)}%)`);
     if (p > .185 && p < .302) {
@@ -202,8 +205,9 @@ export function initVoyage() {
     const scene =
       p < 0.04
         ? "opening-abyss"
-        : p < 0.215
+        : p < 0.186
           ? "light"
+          : p < .211 ? "hunt"
           : p < 0.28
             ? "harbor"
             : p < 0.615
@@ -215,13 +219,14 @@ export function initVoyage() {
       stage.dataset.scene = scene;
       header.classList.toggle(
         "on-paper",
-        ["harbor", "chart"].includes(scene),
+        ["hunt", "harbor", "chart"].includes(scene),
       );
       text(
         progressLabel,
         {
           "opening-abyss": "I · THE DEEP",
           light: "II · THE LIGHT",
+          hunt: "II · THE HUNT",
           harbor: "III · NANTUCKET",
           chart: "IV · THE VOYAGE",
           threshold: "V · THE DESCENT",
@@ -305,6 +310,7 @@ export function initVoyage() {
     const atlasMatch = /^#atlas-([1-9]|1[0-7])$/.exec(location.hash);
     if (atlasMatch) seek(atlasProgressFor(Number(atlasMatch[1])));
     else if (location.hash === "#chart") seek(atlasProgressFor(1));
+    else if (location.hash === "#hunt") seek(.178);
     else if (location.hash === "#harbor") seek(0.235);
     else {
       instant = true;
