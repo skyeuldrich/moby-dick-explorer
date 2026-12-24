@@ -16,9 +16,17 @@ export function initHunt(stage) {
   const credit = scene.querySelector('.plate-credit');
   const harbor = stage.querySelector('.harbor-scene');
   const glow = stage.querySelector('.wick-light');
+  const harborPrint = harbor.querySelector('#barber-sheet');
+  let prepared = false;
   let active = false;
 
   return function render(p, {width, stageHeight: height}, wickX, wickY, still) {
+    // Give the browser the desk hold to decode the two existing image
+    // requests. Never delay native scroll or wait on a failed decode.
+    if (!prepared && p >= .09 && p < .211) {
+      prepared = true;
+      Promise.allSettled([plate.decode(), harborPrint.decode?.()]);
+    }
     if (p <= .182 || p >= .212) {
       if (active) {
         scene.style.opacity = glow.style.opacity = '0';
