@@ -1,6 +1,6 @@
 # Moby-Dick Explorer — current status
 
-**Updated December 2, 2026 (Eastern).** This is the first file to read when resuming work. The prior v0.x briefs and dated “next push” documents record earlier work.
+**Updated December 21, 2026 (Central).** This is the first file to read when resuming work. The prior v0.x briefs and dated “next push” documents record earlier work.
 
 ## What exists on `main`
 
@@ -10,6 +10,7 @@
 - Barber's 1839 Nantucket harbor image, gulls, improved engraved wave continuity, and candlelight reframed around the wick. [PR #29](https://github.com/skyeuldrich/moby-dick-explorer/pull/29).
 - One red line traces all 17 stages on Maury’s 1851 *Whale Chart*, joined at 30° west. The harbor pairs Ishmael’s first quotation with the sourced 1774 fleet statistic. [PR #34](https://github.com/skyeuldrich/moby-dick-explorer/pull/34) · [Chart provenance](asset-sources.md#three-ocean-pequod-atlas).
 - The Java and Borneo passage uses native-resolution detail from Maury’s chart. Wider camera frames keep the coastline, engraved labels and red route legible. [PR #40](https://github.com/skyeuldrich/moby-dick-explorer/pull/40).
+- Native detail from the 1851 scan now covers the Atlantic, Indian and Pacific crossings. The camera opens wider at Nantucket. [PR #41](https://github.com/skyeuldrich/moby-dick-explorer/pull/41).
 - Ahab’s pencil overlay was removed at the founder’s request. The earlier treatment is archived in [PR #38](https://github.com/skyeuldrich/moby-dick-explorer/pull/38). [Removal in PR #39](https://github.com/skyeuldrich/moby-dick-explorer/pull/39).
 - Three separate Ahab passages (Chapters 41, 37, 132) emerging with increasing depth and vanishing into a pure-black interval before the whale-and-squid reveal. Three biological deep-sea creatures and the painterly encounter remain. [PR #23](https://github.com/skyeuldrich/moby-dick-explorer/pull/23).
 
