@@ -1,4 +1,4 @@
-import { barberHarbor } from './barber-harbor.js';
+import { huntScene } from "./hunt.js";
 import './harbor.css';
 
 // A modern extension of the engraved water. Mirror a small open-water sample
@@ -24,17 +24,18 @@ const lip = contour(200);
 
 const wave = `<svg class="harbor-wave" viewBox="0 -1 1440 260" preserveAspectRatio="none" aria-hidden="true">
   <defs><clipPath id="swell-edge"><path d="${lip} L1456,-2 H-16Z"/></clipPath></defs>
-  <g clip-path="url(#swell-edge)"><rect y="-2" width="1440" height="262" fill="#dcdcd8"/>
+  <g clip-path="url(#swell-edge)"><rect y="-2" width="1440" height="262" fill="#f9f0db"/>
   <rect width="1440" height="260" fill="url(#barber-water)" opacity=".38"/></g></svg>`;
 
 const quotation = (id, words) => `<blockquote class="island-quote ${id}"><p>“${words}”</p>
   <cite>Ishmael · Chapter 14, “Nantucket”</cite></blockquote>`;
 
-export const harborScene = `<section class="harbor-scene" aria-label="Nantucket departure">
+export const harborScene = `<section class="harbor-scene" aria-label="Whale hunt and Nantucket harbor">
   <div class="harbor-page">
     <div class="harbor-ink">
     <svg class="harbor-water" aria-hidden="true"><defs>${texture}</defs><rect width="100%" height="100%" fill="url(#barber-water)"/></svg>
-    ${barberHarbor}
+    ${huntScene}
+    <div class="harbor-paper" aria-hidden="true"></div>
     ${wave}
     </div>
     ${quotation('harbor-livelihood', 'What wonder, then, that these Nantucketers, born on a beach, should take to the sea for a livelihood!')}

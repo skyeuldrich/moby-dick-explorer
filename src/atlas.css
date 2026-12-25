@@ -1,5 +1,6 @@
-#voyage { height: 3330svh; }
-@media (prefers-reduced-motion: reduce) { #voyage { height:1690svh; } }
+/* Add 10% to the scrollable range (excluding the 100svh sticky stage) for the hunt. */
+#voyage { height: 3653svh; }
+@media (prefers-reduced-motion: reduce) { #voyage { height:1849svh; } }
 .stage .chart { height:100%; mask-image:none; transform:none; }
 .maury-map { display:block; width:100%; height:100%; }
 .chart #route { stroke:url(#route-ink); stroke-width:3; filter:none; }

@@ -233,3 +233,22 @@ Boston Public Library, Norman B. Leventhal Map & Education Center, supplies all 
 | 8–12 | [J. S. Hobbs, *A general chart of the Indian and part of the Pacific Oceans*, 1857 state of the 1850 chart](https://collections.leventhalmap.org/search/commonwealth:9w036d931) | Crozet archipelago, Java Head and Sunda Strait, Java Sea and Philippine waters |
 | 13–14 | [W. L. Maury and S. Bent, *Chart of the coast of China and of the Japan islands*, 1855](https://collections.leventhalmap.org/search/commonwealth:x633f877k) | Formosa, the printed Bashee Islands, Luzon and the Japanese coast |
 | 15–17 | [M. F. Maury, U.S. Navy, *Whale chart*, 1851](https://collections.leventhalmap.org/search/commonwealth:x633f952x) | Western Pacific and a continuous equatorial graticule across the Pacific basin |
+
+### The hunt between the desk and Nantucket
+
+*Boats Attacking Whales*, frontispiece to Thomas Beale, *The Natural History of the Sperm Whale* (London, John Van Voorst, 1839). [Wellcome Collection catalogue](https://wellcomecollection.org/works/r9yqq4dt) · [scan, leaf 8](https://iiif.wellcomecollection.org/image/b29332576_0008.jp2/full/full/0/default.jpg) · [IIIF manifest](https://iiif.wellcomecollection.org/presentation/b29332576) · [Public Domain Mark 1.0](https://creativecommons.org/publicdomain/mark/1.0/).
+
+The frontispiece and the diagram on the desk come from the same volume. The print illustrates a hunt in general. It does not identify the crew of the Pequod. The movement from candlelight into the breaking water and onward to Barber’s harbor is modern interpretation. The crew, boats, whales and water retain their printed positions throughout.
+
+The source JPEG is 2104 × 3568, SHA-256 `b662b002bb6797cc759d65617267a5a7c1d4188e494c906370867966fcc95c33`. Reproduce the upright, unscaled image with ImageMagick from that download.
+
+```sh
+convert Beale-1839.jpg -rotate 90 -crop 2640x1530+450+330 +repage -quality 92 public/assets/archive/beale-1839-hunt.webp
+```
+
+The WebP has SHA-256 `4c9a8cd892a3d4c2e8dd5397fdc52e8472d392238c2dc551ff0fa773844983ff`. The crop omits the printed caption and page margins.
+*Between Sea and Sky* is a modern composition of the Beale frontispiece and [Barber’s 1839 *South-Eastern View of Nantucket*](https://archive.org/details/historicalcollec00barb_0/page/n480/mode/1up), engraved by S. E. Brown. Both prints are public domain. The portrait caption uses the modern title.
+
+The 2640 × 2690 proof takes its harbor from the upright Barber scan at (377, 397) and places Beale at (0, 1160). The shared paper and ink colors are #f9f0db and #211d18. The join follows the spaces between engraved strokes, extending and aligning the water hatching with the clouds below. The sailboat’s reflection leads to the ships. This connection is editorial. The two scenes did not appear together in either book.
+
+The site uses one full-size WebP of the approved proof, encoded with `convert between-sea-and-sky.png -quality 94 beale-barber-1839.webp`. The original gull sprites and their sky repairs travel with that image. The separate, unstitched Beale crop and Barber scan remain in the archive.

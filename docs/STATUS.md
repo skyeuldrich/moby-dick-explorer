@@ -1,12 +1,13 @@
 # Moby-Dick Explorer — current status
 
-**Updated December 21, 2026 (Central).** This is the first file to read when resuming work. The prior v0.x briefs and dated “next push” documents record earlier work.
+**Updated December 24, 2026 (Central).** This is the first file to read when resuming work. The prior v0.x briefs and dated “next push” documents record earlier work.
 
 ## What exists on `main`
 
 - A scroll-driven website deployed through GitHub Pages: [open prototype](https://skyeuldrich.github.io/moby-dick-explorer/).
 - Unified candlelit desk artwork for desktop/phone, with an authentic **1887** whalemen's agreement inspector, an **1842–44** *Indian Chief* logbook inspector, and Thomas Beale's **1839** sperm-whale plate in the desk inspector. The redundant cream-colored anatomy interlude was removed. [PR #22](https://github.com/skyeuldrich/moby-dick-explorer/pull/22).
 - A candle-linked inspection of the historical Roake & Varty whale-utility print. The available 800 × 697 image is **not** a verified high-resolution or CC0 scan; its credited noncommercial use and limits are documented. A full whale-to-candle animation **has not been built**. [PR #24](https://github.com/skyeuldrich/moby-dick-explorer/pull/24).
+- [The hunt](https://skyeuldrich.github.io/moby-dick-explorer/#hunt) follows the desk candle. One reversible camera move crosses from the whaleboat to Nantucket through a [modern composition of two 1839 engravings](asset-sources.md#the-hunt-between-the-desk-and-nantucket). Reduced motion shows the whole print and then the harbor. [PR #43](https://github.com/skyeuldrich/moby-dick-explorer/pull/43).
 - Barber's 1839 Nantucket harbor image, gulls, improved engraved wave continuity, and candlelight reframed around the wick. [PR #29](https://github.com/skyeuldrich/moby-dick-explorer/pull/29).
 - One red line traces all 17 stages on Maury’s 1851 *Whale Chart*, joined at 30° west. The harbor pairs Ishmael’s first quotation with the sourced 1774 fleet statistic. [PR #34](https://github.com/skyeuldrich/moby-dick-explorer/pull/34) · [Chart provenance](asset-sources.md#three-ocean-pequod-atlas).
 - The Java and Borneo passage uses native-resolution detail from Maury’s chart. Wider camera frames keep the coastline, engraved labels and red route legible. [PR #40](https://github.com/skyeuldrich/moby-dick-explorer/pull/40).
