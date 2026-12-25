@@ -252,3 +252,9 @@ The WebP has SHA-256 `4c9a8cd892a3d4c2e8dd5397fdc52e8472d392238c2dc551ff0fa77384
 The 2640 × 2690 proof takes its harbor from the upright Barber scan at (377, 397) and places Beale at (0, 1160). The shared paper and ink colors are #f9f0db and #211d18. The join follows the spaces between engraved strokes, extending and aligning the water hatching with the clouds below. The sailboat’s reflection leads to the ships. This connection is editorial. The two scenes did not appear together in either book.
 
 The site uses one full-size WebP of the approved proof, encoded with `convert between-sea-and-sky.png -quality 94 beale-barber-1839.webp`. The original gull sprites and their sky repairs travel with that image. The separate, unstitched Beale crop and Barber scan remain in the archive.
+
+The harbor swell repeats a grayscale 740 × 126 crop of the public-domain Barber scan. This is the same patch of open water previously sampled from the full scan in the browser. The smaller file avoids decoding the whole page a second time during the hunt. Its SHA-256 is `66407d8f56b2cca2bfed500a50537a25f7369c2df57382d19453390ff259165e`.
+
+```sh
+convert public/assets/archive/barber-1839-source.jpg -rotate -90 -crop 740x126+500+1390 +repage -colorspace Gray -quality 95 public/assets/archive/barber-water.webp
+```

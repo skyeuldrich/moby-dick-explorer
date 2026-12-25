@@ -1,7 +1,7 @@
 import { initHunt } from "./hunt.js";
 import { initSpeciesLife } from "./abyss.js";
 import { voices } from './descent.js';
-import { atlasProgressFor, initAtlas } from './atlas-charts.js';
+import { atlasPreload, atlasProgressFor, initAtlas } from './atlas-charts.js';
 import { fromScroll, toScroll } from './voyage-scroll.js';
 const clamp = (value) => Math.max(0, Math.min(1, value));
 const ramp = (p, a, b) => clamp((p - a) / (b - a));
@@ -87,6 +87,12 @@ export function initVoyage() {
     const phone = geometry.width <= 700;
     const approach = smooth(ramp(p, 0.001, 0.075));
     const exposure = smooth(ramp(p, .019, .093));
+    // Opacity alone leaves the other scenes' masked and animated layers
+    // resident in WebKit. Only paint the scenes that can enter the frame.
+    style(nodes["candle-scene"], "display", p >= .190 ? "none" : "");
+    style(nodes["harbor-scene"], "display", p < .182 || p >= .301 ? "none" : "");
+    style(nodes.chart, "display", p < atlasPreload || p >= .72 ? "none" : "");
+    style(ocean, "display", p < .58 ? "none" : "");
     // The completed chart sinks continuously into ocean darkness.
     const chartOpacity = fade(p, 0.26, 0.267, 0.605, 0.72);
     opacity("candle-scene", 1 - smooth(ramp(p, 0.188, 0.190)));
@@ -115,7 +121,7 @@ export function initVoyage() {
     nodes['desk-tableau'].style.setProperty('--lit-y',`${projectedY.toFixed(2)}px`);
     nodes["desk-tableau"].style.setProperty("--top-feather", `${(30 * (1 - approach)).toFixed(2)}%`);
     nodes["desk-tableau"].style.setProperty("--light-radius", `${(160 * exposure).toFixed(2)}%`);
-    nodes["desk-tableau"].toggleAttribute("data-lit", p > .025 && p < .215);
+    nodes["desk-tableau"].toggleAttribute("data-lit", p > .025 && p < .190);
     opacity(
       "bottom-glow",
       (0.3 * smooth(ramp(p, 0, 0.0025)) + 0.7 * smooth(ramp(p, 0, 0.022))) *

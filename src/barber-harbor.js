@@ -22,7 +22,6 @@ export const barberHarbor = `<svg class="harbor-art barber-harbor" viewBox="377 
         <feFuncB type="linear" slope=".818" intercept=".064"/>
       </feComponentTransfer>
     </filter>
-    <image id="barber-sheet" style="filter:grayscale(1)" href="${archive}barber-1839-source.jpg" width="2302" height="4031" transform="matrix(0 -1 1 0 0 2302)"/>
   </defs>
   <g class="barber-adaptation" filter="url(#engraved-ink)">
     ${birds.map((bird, index) => detail('sky', bird, index)).join('')}

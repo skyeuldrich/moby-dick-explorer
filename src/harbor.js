@@ -3,8 +3,9 @@ import './harbor.css';
 
 // A modern extension of the engraved water. Mirror a small open-water sample
 // from Barber so the original incisions carry into the passing swell.
-const sample = '<svg width="320" height="64" viewBox="500 1390 740 126" preserveAspectRatio="none"><use href="#barber-sheet"/></svg>';
-const texture = `<pattern id="barber-water" width="640" height="128" patternUnits="userSpaceOnUse">
+const sample = '<svg width="320" height="64" viewBox="0 0 740 126" preserveAspectRatio="none"><use href="#barber-ripples"/></svg>';
+const texture = `<image id="barber-ripples" href="${import.meta.env.BASE_URL}assets/archive/barber-water.webp" width="740" height="126"/>
+<pattern id="barber-water" width="640" height="128" patternUnits="userSpaceOnUse">
   <g id="barber-water-row">${sample}<g transform="translate(640 0) scale(-1 1)">${sample}</g></g>
   <use href="#barber-water-row" transform="translate(0 128) scale(1 -1)"/>
 </pattern>`;
