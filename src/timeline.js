@@ -130,7 +130,7 @@ export function initVoyage() {
     renderHunt(p, geometry, projectedX, projectedY, reduced.matches);
     const swell = smooth(ramp(p, .268, .30));
     const still = reduced.matches;
-    opacity("harbor-scene", fade(p, still ? .205 : .204, still ? .211 : .205, still ? .268 : .300, still ? .3 : .301));
+    opacity("harbor-scene", fade(p, .185, .187, still ? .268 : .300, still ? .3 : .301));
     opacity("harbor-livelihood", fade(p, .210, .218, .232, .239));
     opacity("harbor-invitation", fade(p, .239, .244, .258, .266));
     transform("harbor-page", still ? "none" : `translateY(${(-136 * swell).toFixed(3)}%)`);

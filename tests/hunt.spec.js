@@ -19,9 +19,11 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
     test('the boat and jaw stay in frame, the hunt opens and rewinds', async ({page}) => {
       await page.goto('/#hunt');
       const plate = page.locator('.hunt-plate');
-      const hunt = page.locator('.hunt-scene');
+      const scene = page.locator('.harbor-scene');
       await plate.evaluate(img => img.decode());
       await expect(plate).toHaveJSProperty('naturalWidth', 2640);
+      await expect(plate).toHaveJSProperty('naturalHeight', 2690);
+      await expect(plate).toHaveAttribute('src', /beale-barber-1839.webp$/);
       await expect(plate).toHaveAttribute('alt', /sperm whale/);
       await expect(page.locator('#notes')).toContainText('Boats Attacking Whales');
       await seek(page, .186);
@@ -30,14 +32,14 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
       const samples = [];
       for (const p of [.191, .196, .203]) {
         await seek(page, p);
-        await expect(hunt).toHaveCSS('opacity', '1');
+        await expect(scene).toHaveCSS('opacity', '1');
         const box = await plate.boundingBox();
         const scale = box.width / 2640;
         expect(scale).toBeLessThanOrEqual(1);
         expect(box.x + 1290 * scale).toBeGreaterThan(0);
         expect(box.x + 1850 * scale).toBeLessThan(width);
-        expect(box.y + 930 * scale).toBeGreaterThan(0);
-        expect(box.y + 1370 * scale).toBeLessThan(height);
+        expect(box.y + 2090 * scale).toBeGreaterThan(0);
+        expect(box.y + 2530 * scale).toBeLessThan(height);
         if (samples.length) expect(box.width).toBeLessThan(samples.at(-1).box.width);
         samples.push({ p, box });
       }
@@ -47,7 +49,6 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
         await expect(page.locator('.plate-credit')).toBeInViewport();
       }
       await seek(page, .22);
-      await expect(hunt).toHaveCSS('opacity', '0');
       await expect(page.locator('.harbor-scene')).toHaveCSS('mask-image', 'none');
       await expect(page.locator('.harbor-livelihood')).toHaveCSS('opacity', '1');
       for (const {p, box} of samples.reverse()) {
@@ -56,7 +57,39 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
       }
       await seek(page, .17);
       await expect(page.locator('.desk-objects')).toHaveJSProperty('inert', false);
-      await expect(hunt).toHaveCSS('opacity', '0');
+      await expect(scene).toHaveCSS('opacity', '0');
+    });
+
+    test('one plate carries the ships up to the sailboat and back', async ({ page }) => {
+      await page.goto('/#harbor');
+      const plate = page.locator('.hunt-plate');
+      const scene = page.locator('.harbor-scene');
+      const samples = [];
+      // One uninterrupted print. Follow the reflection down the frame as
+      // the camera climbs past the ships, then retrace the same positions.
+      let lastJoin = -Infinity;
+      for (const p of [.204, .206, .208, .210, .22]) {
+        await seek(page, p);
+        const box = await plate.boundingBox();
+        const scale = box.width / 2640;
+        const join = box.y + 1160 * scale;
+        expect(join).toBeGreaterThan(lastJoin);
+        expect(join).toBeLessThan(height);
+        lastJoin = join;
+        expect(box.x + 1040 * scale).toBeGreaterThan(0);
+        expect(box.x + 1040 * scale).toBeLessThan(width);
+        await expect(scene).toHaveCSS('opacity', '1');
+        await expect(plate).toHaveCSS('opacity', '1');
+        const overlay = await page.locator('.barber-harbor').boundingBox();
+        expect(overlay.y).toBeCloseTo(box.y, 1);
+        expect(overlay.width).toBeCloseTo(box.width, 1);
+        expect(overlay.height).toBeCloseTo(1120 * scale, 1);
+        samples.push({ p, box });
+      }
+      for (const {p, box} of samples.reverse()) {
+        await seek(page, p);
+        expect(await plate.boundingBox()).toEqual(box);
+      }
     });
   });
 }

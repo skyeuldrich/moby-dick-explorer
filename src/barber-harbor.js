@@ -10,21 +10,25 @@ function detail(kind, bird, index) {
 }
 
 // Local paper repairs remain fixed. Each moving sprite contains only the
-// bird's ink. Reduced motion displays the original, unaltered plate.
-export const barberHarbor = `<svg class="harbor-art barber-harbor" viewBox="370 390 3130 1120"
-  preserveAspectRatio="xMidYMid slice" role="img" aria-label="Animated adaptation of John Warner Barber’s 1839 South-Eastern View of Nantucket; three original engraved gulls wheel gently with scrolling">
+// bird's ink. Reduced motion leaves the printed birds in place.
+export const barberHarbor = `<svg class="harbor-art barber-harbor" viewBox="377 397 2640 1120"
+  aria-hidden="true">
   <defs>
-    <clipPath id="barber-window"><rect x="370" y="390" width="3130" height="1120"/></clipPath>
+    <!-- Match the grayscale sky repairs to the paper and ink of the proof. -->
+    <filter id="engraved-ink" color-interpolation-filters="sRGB">
+      <feComponentTransfer>
+        <feFuncR type="linear" slope=".906" intercept=".096"/>
+        <feFuncG type="linear" slope=".885" intercept=".081"/>
+        <feFuncB type="linear" slope=".818" intercept=".064"/>
+      </feComponentTransfer>
+    </filter>
     <image id="barber-sheet" style="filter:grayscale(1)" href="${archive}barber-1839-source.jpg" width="2302" height="4031" transform="matrix(0 -1 1 0 0 2302)"/>
   </defs>
-  <g clip-path="url(#barber-window)">
-    <use href="#barber-sheet"/>
-    <g class="barber-adaptation" aria-hidden="true">
-      ${birds.map((bird, index) => detail('sky', bird, index)).join('')}
-      ${birds.map((bird, index) => `<g class="engraved-gull" data-bird="${index}"
-        style="transform-origin:${bird.x + bird.width / 2 - 370}px ${bird.y + bird.height / 2 - 390}px">
-        ${detail('gull', bird, index)}
-      </g>`).join('')}
-    </g>
+  <g class="barber-adaptation" filter="url(#engraved-ink)">
+    ${birds.map((bird, index) => detail('sky', bird, index)).join('')}
+    ${birds.map((bird, index) => `<g class="engraved-gull" data-bird="${index}"
+      style="transform-origin:${bird.x + bird.width / 2 - 377}px ${bird.y + bird.height / 2 - 397}px">
+      ${detail('gull', bird, index)}
+    </g>`).join('')}
   </g>
 </svg>`;

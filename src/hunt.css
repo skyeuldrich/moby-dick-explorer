@@ -1,31 +1,39 @@
-.hunt-scene, .wick-light {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0;
-  z-index: 6;
-  overflow: hidden;
+.print-window {
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  mask-image:linear-gradient(black 89%,rgba(0,0,0,.3) 96%,transparent);
 }
-.hunt-scene {
-  background: radial-gradient(ellipse, #fff5df, #e8dbc3);
+.engraving {
+  position:absolute;
+  width:2640px;
+  height:2690px;
+  transform-origin:0 0;
 }
 .hunt-plate {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 2640px;
-  height: 1530px;
-  max-width: none;
-  transform-origin: 0 0;
-  mask-image: linear-gradient(transparent, black 8%, black 93%, transparent);
+  display:block;
+  width:100%;
+  height:100%;
+  max-width:none;
+}
+.engraving:after {
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(#f9f0db,transparent 5%,transparent 97%,#f9f0db);
 }
 .wick-light {
-  width: 80vmax;
-  height: 80vmax;
-  margin: -40vmax;
-  background: radial-gradient(circle closest-side, #fff9e6 5%, #ffe6b5 30%, #ffcf8977 62%, transparent);
+  position:absolute;
+  top:0;
+  left:0;
+  pointer-events:none;
+  opacity:0;
+  z-index:8;
+  width:80vmax;
+  height:80vmax;
+  margin:-40vmax;
+  background:radial-gradient(circle closest-side,#fff9e6 5%,#ffe6b5 30%,#ffcf8977 62%,transparent);
 }
-.stage[data-scene="hunt"] .bottom-bar {
+.stage[data-scene="hunt"] .bottom-bar,
+.stage[data-scene="harbor"] .bottom-bar {
   color: #332c22;
   text-shadow: 0 0 3px #fff5df, 0 0 6px #fff5df;
 }

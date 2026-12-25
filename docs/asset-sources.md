@@ -246,4 +246,9 @@ The source JPEG is 2104 × 3568, SHA-256 `b662b002bb6797cc759d65617267a5a7c1d418
 convert Beale-1839.jpg -rotate 90 -crop 2640x1530+450+330 +repage -quality 92 public/assets/archive/beale-1839-hunt.webp
 ```
 
-The WebP has SHA-256 `4c9a8cd892a3d4c2e8dd5397fdc52e8472d392238c2dc551ff0fa773844983ff`. The crop omits the printed caption and page margins. The portrait layout sets the title below the image when the whole print comes into view.
+The WebP has SHA-256 `4c9a8cd892a3d4c2e8dd5397fdc52e8472d392238c2dc551ff0fa773844983ff`. The crop omits the printed caption and page margins.
+*Between Sea and Sky* is a modern composition of the Beale frontispiece and [Barber’s 1839 *South-Eastern View of Nantucket*](https://archive.org/details/historicalcollec00barb_0/page/n480/mode/1up), engraved by S. E. Brown. Both prints are public domain. The portrait caption uses the modern title.
+
+The 2640 × 2690 proof takes its harbor from the upright Barber scan at (377, 397) and places Beale at (0, 1160). The shared paper and ink colors are #f9f0db and #211d18. The join follows the spaces between engraved strokes, extending and aligning the water hatching with the clouds below. The sailboat’s reflection leads to the ships. This connection is editorial. The two scenes did not appear together in either book.
+
+The site uses one full-size WebP of the approved proof, encoded with `convert between-sea-and-sky.png -quality 94 beale-barber-1839.webp`. The original gull sprites and their sky repairs travel with that image. The separate, unstitched Beale crop and Barber scan remain in the archive.
