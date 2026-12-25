@@ -8,7 +8,7 @@ const archiveURL = (import.meta.env?.BASE_URL ?? '/') + 'assets/archive/';
 const chartURL = archiveURL + 'maury-1851-whale-chart.webp';
 // Native IIIF regions share the base sheet's pixel registration.
 const scanUnits = pixels => pixels * 1000 / 10536;
-const detail = (file, x, y, width, height, className) => `<image class="${className}" href="${archiveURL}${file}"
+const detail = (file, x, y, width, height, className) => `<image class="${className}" data-src="${archiveURL}${file}"
     x="${scanUnits(x)}" y="${scanUnits(y)}"
     width="${scanUnits(width)}" height="${scanUnits(height)}"/>`;
 const westDetails = [
@@ -23,7 +23,7 @@ const eastDetails = [
 ].join('');
 const sheet = x => `<svg x="${x}" y="54" width="${tileWidth + .04}" height="596" viewBox="0 54 ${tileWidth + .04} 596" overflow="hidden">
   <g transform="matrix(1 -.0047 .0046 1 -43.8 .20)">
-    <image href="${chartURL}" width="1000" height="709.13"/>
+    <image data-src="${chartURL}" width="1000" height="709.13"/>
     ${x < 0 ? westDetails : eastDetails}
   </g>
 </svg>`;
@@ -66,6 +66,8 @@ const unit = n => Math.max(0, Math.min(1,n));
 const ease = t => t*t*(3-2*t);
 const mix = (a,b,t) => a+(b-a)*t;
 
+export const atlasPreload = .22;
+
 export function initAtlas(stage) {
   const svg = stage.querySelector('.maury-map');
   const route = svg.querySelector('#route');
@@ -78,7 +80,15 @@ export function initAtlas(stage) {
   });
   const total = lengths.at(-1);
   route.style.strokeDasharray = total;
+  const images = svg.querySelectorAll('image[data-src]');
+  let loaded = false;
   return (progress, w, h, reduced) => {
+    // Start the scans during the harbor hold, ahead of the swell at .26.
+    // Atlas hash links enter here immediately, including on initial load.
+    if (!loaded && progress >= atlasPreload) {
+      images.forEach(image => image.setAttribute('href', image.dataset.src));
+      loaded = true;
+    }
     let next = stops.findIndex(stop => stop[0] > progress);
     if (next < 0) next = stops.length-1;
     const prev = Math.max(0,next-1);

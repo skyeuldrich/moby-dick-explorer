@@ -121,3 +121,41 @@ test('reduced motion retains one still print and keyboard access to the harbor',
   await expect(page.locator('.wick-light')).toHaveCSS('opacity', '0');
   await expect(page.locator('.harbor-scene')).toHaveCSS('mask-image', 'none');
 });
+
+test.describe('high-density phone', () => {
+  test.use({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true });
+
+  test('the zoom stays within the viewport and defers the atlas until landfall', async ({page}) => {
+    const requests = [];
+    page.on('request', request => {
+      if (request.resourceType() === 'image') requests.push(new URL(request.url()).pathname);
+    });
+    await page.goto('/#hunt');
+    const plate = page.locator('.hunt-plate');
+    await plate.evaluate(img => img.decode());
+    await seek(page, .186);
+    const glow = await page.locator('.wick-light').boundingBox();
+    expect(glow.width).toBeLessThanOrEqual(390);
+    expect(glow.height).toBeLessThanOrEqual(844);
+    for (const p of [.191, .196, .203, .211, .203, .196, .191]) {
+      await seek(page, p);
+      const print = page.locator('.engraving');
+      // The backing box follows the rendered width even at full pullback.
+      const sizes = await print.evaluate(node => [node.offsetWidth, node.getBoundingClientRect().width]);
+      expect(Math.abs(sizes[0] - sizes[1])).toBeLessThan(1);
+      await expect(page.locator('.candle-scene')).toHaveCSS('display', 'none');
+      await expect(page.locator('.chart')).toHaveCSS('display', 'none');
+      await expect(page.locator('.ocean')).toHaveCSS('display', 'none');
+    }
+    expect(requests.some(path => path.includes('barber-1839-source.jpg'))).toBe(false);
+    expect(requests.some(path => path.includes('barber-water.webp'))).toBe(true);
+    expect(requests.some(path => path.includes('maury-1851'))).toBe(false);
+    await seek(page, .235);
+    await expect(page.locator('.maury-opening-detail')).toHaveAttribute('href', /new-england.webp$/);
+    await seek(page, .31);
+    await expect(page.locator('.chart')).toHaveCSS('opacity', '1');
+    await seek(page, .203);
+    await expect(plate).toBeInViewport();
+    await expect(page.locator('.harbor-scene')).toHaveCSS('opacity', '1');
+  });
+});

@@ -62,9 +62,9 @@ try {
       if (label === "harbor") {
         await expect(page.locator(".barber-harbor")).toBeVisible();
         await expect(page.locator(".engraved-gull")).toHaveCount(3);
-        await expect(page.locator("#barber-sheet")).toHaveAttribute(
+        await expect(page.locator("#barber-ripples")).toHaveAttribute(
           "href",
-          /(?:assets\/archive\/barber-1839-source.jpg$|^data:image\/jpeg;base64,)/,
+          /(?:assets\/archive\/barber-water.webp$|^data:image\/webp;base64,)/,
         );
       }
       if (label === "desk") {

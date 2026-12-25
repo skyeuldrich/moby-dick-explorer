@@ -35,7 +35,12 @@ export function initHunt(stage) {
     const flare = ease(.182, .1865);
     glow.style.opacity = still ? '0' : .81 * Math.sqrt(flare) * (1 - ease(.1855, .190));
     if (p <= .182 || p >= .301) return;
-    glow.style.transform = `translate3d(${wickX}px,${wickY}px,0) scale(${.04 + flare ** 2 * 5.6})`;
+    // Expand the gradient radius inside the viewport, without scaling its layer.
+    if (!still && p < .190) {
+      glow.style.setProperty('--wick-x', wickX + 'px');
+      glow.style.setProperty('--wick-y', wickY + 'px');
+      glow.style.setProperty('--radius', (1.6 + 224 * flare ** 2) + 'vmax');
+    }
 
     // Hold the crew, open to the ships, then follow the bright gap in the
     // clouds up to the sailboat. Reduced motion uses two fixed framings.
@@ -56,7 +61,11 @@ export function initHunt(stage) {
     const join = height / 2 + (1160 - centerY) * scale;
     const landing = Math.max(height * .985, height * .76 + 330 * shore);
     const y = join + (landing - join) * land - 1160 * scale;
-    print.style.transform = `translate3d(${x}px,${y}px,0) scale(${scale})`;
+    // Size the artwork in layout. A transformed full-size layer can need
+    // a 7920 × 8070 backing surface on a 3× phone, even when zoomed out.
+    print.style.left = x + 'px';
+    print.style.top = y + 'px';
+    print.style.width = 2640 * scale + 'px';
     credit.style.opacity = ease(.198, .201) * (1 - ease(.2035, .205));
     credit.style.transform = `translateY(${y + 2690 * scale}px)`;
     paper.style.opacity = still ? land : ease(.2075, .2115);
